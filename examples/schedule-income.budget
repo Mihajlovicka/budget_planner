@@ -1,0 +1,298 @@
+budget "Schedule test budget" {
+
+    // =========================================================
+    // 1. NO SCHEDULE
+    // Should be active every simulated month.
+    // =========================================================
+    income "No schedule" {
+        amount 100 EUR
+    }
+
+
+    // =========================================================
+    // 2. EVERY MONTH
+    // No explicit start -> simulation start is the anchor.
+    // Expected: month 1, 2, 3, 4, ...
+    // =========================================================
+    income "Every month" {
+        amount 200 EUR
+
+        schedule {
+            every month
+        }
+    }
+
+
+    // =========================================================
+    // 3. EVERY 2 MONTHS
+    // No explicit start -> simulation start is the anchor.
+    // Expected: month 1, 3, 5, 7, ...
+    // =========================================================
+    income "Every 2 months" {
+        amount 300 EUR
+
+        schedule {
+            every 2 months
+        }
+    }
+
+
+    // =========================================================
+    // 4. EVERY 3 MONTHS
+    // Expected: month 1, 4, 7, 10, ...
+    // =========================================================
+    income "Every 3 months" {
+        amount 400 EUR
+
+        schedule {
+            every 3 months
+        }
+    }
+
+
+    // =========================================================
+    // 5. EVERY YEAR
+    // Expected: month 1, 13, 25, ...
+    // =========================================================
+    income "Every year" {
+        amount 500 EUR
+
+        schedule {
+            every year
+        }
+    }
+
+
+    // =========================================================
+    // 6. EVERY 2 YEARS
+    // Expected: month 1, 25, 49, ...
+    // =========================================================
+    income "Every 2 years" {
+        amount 600 EUR
+
+        schedule {
+            every 2 years
+        }
+    }
+
+
+    // =========================================================
+    // 7. EVERY 2 WEEKS
+    // Anchor = simulation start.
+    // There can be MORE THAN ONE occurrence in a month.
+    // This is important for testing weekly handling.
+    // =========================================================
+    income "Every 2 weeks" {
+        amount 700 EUR
+
+        schedule {
+            every 2 weeks
+        }
+    }
+
+
+    // =========================================================
+    // 8. ONCE
+    // No explicit start -> happens at simulation start.
+    // Expected: month 1 only.
+    // =========================================================
+    income "Once" {
+        amount 800 EUR
+
+        schedule {
+            once
+        }
+    }
+
+
+    // =========================================================
+    // 9. HISTORICAL START + EVERY MONTH
+    //
+    // IMPORTANT:
+    // Start is BEFORE simulation start.
+    // Recurrence must be calculated from 2025-01-15,
+    // NOT from simulation month 1.
+    //
+    // If simulation starts 2026-01-01:
+    // occurrences continue Jan 15, Feb 15, Mar 15...
+    // =========================================================
+    income "Historical monthly" {
+        amount 900 EUR
+
+        schedule {
+            from "2025-01-15"
+            every month
+        }
+    }
+
+
+    // =========================================================
+    // 10. HISTORICAL START + EVERY 2 MONTHS
+    //
+    // Anchor = 2025-01-15
+    // Expected:
+    // 2025-01-15
+    // 2025-03-15
+    // 2025-05-15
+    // ...
+    // =========================================================
+    income "Historical every 2 months" {
+        amount 1000 EUR
+
+        schedule {
+            from "2025-01-15"
+            every 2 months
+        }
+    }
+
+
+    // =========================================================
+    // 11. FUTURE START
+    //
+    // Should NOT be active before 2026-06-01.
+    // Then every month from that date.
+    // =========================================================
+    income "Future monthly" {
+        amount 1100 EUR
+
+        schedule {
+            from "2026-06-01"
+            every month
+        }
+    }
+
+
+    // =========================================================
+    // 12. EVERY MONTH FOR 5 MONTHS
+    //
+    // No explicit start -> simulation start is anchor.
+    //
+    // Expected:
+    // month 1 -> active
+    // month 2 -> active
+    // month 3 -> active
+    // month 4 -> active
+    // month 5 -> active
+    // month 6 -> inactive
+    // =========================================================
+    income "Monthly for 5 months" {
+        amount 1200 EUR
+
+        schedule {
+            every month
+            for 5 months
+        }
+    }
+
+
+    // =========================================================
+    // 13. EVERY 2 MONTHS FOR 6 MONTHS
+    //
+    // Expected:
+    // month 1 -> active
+    // month 3 -> active
+    // month 5 -> active
+    // month 7 -> inactive
+    // =========================================================
+    income "Every 2 months for 6 months" {
+        amount 1300 EUR
+
+        schedule {
+            every 2 months
+            for 6 months
+        }
+    }
+
+
+    // =========================================================
+    // 14. HISTORICAL START + DURATION
+    //
+    // Start = 2025-01-01
+    // Duration = 5 months
+    //
+    // Valid occurrences only inside:
+    // 2025-01-01 <= occurrence < 2025-06-01
+    //
+    // If simulation starts in 2026 -> never active.
+    // =========================================================
+    income "Historical duration" {
+        amount 1400 EUR
+
+        schedule {
+            from "2025-01-01"
+            every month
+            for 5 months
+        }
+    }
+
+
+    // =========================================================
+    // 15. EVERY MONTH UNTIL DATE
+    //
+    // Expected occurrences:
+    // 2026-01-01
+    // 2026-02-01
+    // ...
+    // 2026-05-01
+    // =========================================================
+    income "Monthly until May" {
+        amount 1500 EUR
+
+        schedule {
+            from "2026-01-01"
+            every month
+            until "2026-05-31"
+        }
+    }
+
+
+    // =========================================================
+    // 16. EVERY 2 MONTHS UNTIL DATE
+    //
+    // Anchor = 2026-01-15
+    // Expected:
+    // Jan 15
+    // Mar 15
+    // May 15
+    // Jul 15 -> depends on until
+    // =========================================================
+    income "Every 2 months until" {
+        amount 1600 EUR
+
+        schedule {
+            from "2026-01-15"
+            every 2 months
+            until "2026-06-30"
+        }
+    }
+
+
+    // =========================================================
+    // 17. ONCE WITH HISTORICAL DATE
+    //
+    // Should NOT fire if simulation starts after 2025-03-10.
+    // =========================================================
+    income "Historical once" {
+        amount 1700 EUR
+
+        schedule {
+            from "2025-03-10"
+            once
+        }
+    }
+
+
+    // =========================================================
+    // 18. ONCE WITH FUTURE DATE
+    //
+    // Should fire only in the month containing 2026-09-15.
+    // =========================================================
+    income "Future once" {
+        amount 1800 EUR
+
+        schedule {
+            from "2026-09-15"
+            once
+        }
+    }
+}

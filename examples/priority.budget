@@ -1,0 +1,52 @@
+budget "Priority demo" {
+
+    baseCurrency EUR
+
+    expense categories { living, travel }
+
+    expense "Rent" {
+        amount 1000 EUR
+        schedule { every month }
+        priority high
+        category living
+    }
+
+    expense "Vacation" {
+        amount 500 EUR
+        schedule { every month }
+        priority low
+        category travel
+    }
+
+    debt "Credit Card" {
+        amount 500 EUR
+        interestRate 12% annual
+        payment 50 EUR
+        priority medium
+        schedule { for 12 months }
+    }
+
+    goal "Emergency fund" {
+        amount 500 EUR
+        schedule { for 6 months }
+        priority high
+        payment 10% income
+    }
+
+    goal "Vacation fund" {
+        amount 500 EUR
+        schedule { for 12 months }
+        priority low
+        payment 10% income
+    }
+
+    income "Salary" {
+        amount 1000 EUR
+        schedule { every month }
+    }
+
+    plan "PriorityBased" {
+        allocate 50% of remaining to "Vacation fund"
+        allocate 50% of remaining to "Emergency fund"
+    }
+}

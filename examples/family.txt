@@ -1,0 +1,161 @@
+
+budget "Moj budzetyy" {
+
+    // All RSD/EUR/USD figures in this file can be compared using these
+    // rates. They also let the Plan allocate into a goal or debt whose
+    // currency doesn't directly match what's left in `remaining`.
+    baseCurrency RSD
+    exchangeRate EUR RSD 117.65
+
+    account {
+        "Raiffeisen" 400000 RSD default
+        "UniCredit devizni" 500 EUR
+        "cash" 10000 RSD
+        "Crni Fond" 0 RSD
+    }
+
+    income "Plata" {
+        amount 160000 RSD
+        schedule {
+            every month
+            until "2026-09-30"
+        }
+    }
+
+    income "Plata2" {
+        amount 180000 RSD
+        schedule {
+            from "2026-10-01"
+            every month
+            until "2027-03-31"
+        }
+    }
+
+    income "Plata3" {
+        amount 200000 RSD
+        schedule {
+            from "2027-04-01"
+            every month
+            
+        }
+    }
+
+    expense categories {
+        survival, entertainment,unexpected_events
+    }
+
+    expense "Rent" {
+        amount 220 EUR
+        schedule {
+            every month
+        }
+        priority high
+        category survival
+    }
+
+    expense "Food" {
+        amount 2500 RSD
+        schedule {
+            every 1 week
+        }
+        priority high
+        category survival
+    }
+
+    expense "Racuni" {
+        amount 24500 RSD
+        schedule {
+            every month
+        }
+        priority high
+        category survival
+    }
+
+    expense "Svadba Vesna" {
+        amount 27700 RSD
+        schedule {
+            once
+        }
+        priority medium
+        category unexpected_events
+    }
+
+    goal "Vacation" {
+        amount 1000 EUR
+        //current 500 EUR
+        schedule {
+            every month
+            until "2027-08-01"
+        }
+        priority medium
+        //payment 20% income
+    }
+
+    goal "Car" {
+        amount 5000 EUR
+        schedule {
+            every month
+            for 1 year
+        }
+        priority medium
+        payment 100 EUR
+    }
+
+    goal "TamaraTravel" {
+        amount 50000 RSD
+        schedule {
+            every month
+            until "2026-11-30"
+        }
+        priority high
+        payment 10% income
+        pay from "Raiffeisen"
+    }
+
+
+    debt "Izmisaljeni dug" {
+        amount 10000 RSD
+        payment 100 RSD
+        priority high
+        schedule {
+           every month
+           for 24 months
+        }
+        
+    }
+
+    limit category unexpected_events to 15% of income
+
+    rule "UnexpectedExpencesOverBudget" {
+        when spent category(unexpected_events) > limit category(unexpected_events) {
+            notify "Prekoracen limit za neocekivane troskove"
+        }
+    }
+
+    rule "TamaraTravelRisk" {
+        when goal "TamaraTravel" progress < 80% {
+            notify "TamaraTravel is behind the planned progress."
+            recommend "Increase the monthly TamaraTravel contribution."
+        }
+    }
+
+    plan "GlupiPlan" {
+        // Saving / income allocation: skim a fixed slice straight off
+        // this month's income into "Crni Fond" before it ever becomes
+        // "remaining" -- i.e. a fixed savings habit, not just whatever
+        // happens to be left over after everything else is paid. Runs
+        // automatically every month, same as the rest of the plan.
+        allocate 10% of income to "Crni Fond"
+        //kada nema dovoljno za expense / goal / debt manje cuvaj i preusmeri
+
+        //allocate 60% of remaining to "Vacation"
+        allocate 30% of remaining to "Car"
+        allocate 10% of remaining to "TamaraTravel"
+
+        when "Vacation" is complete {
+            allocate 60% of remaining to "Car"
+            priority 1
+        }
+    }
+   
+}

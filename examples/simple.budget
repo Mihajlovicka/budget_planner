@@ -1,0 +1,45 @@
+// The smallest budget that exercises every core building block:
+// one income, one expense category, one expense, one goal, one plan.
+
+budget "Simple budget" {
+
+    income "Salary" {
+        amount 2000 EUR
+
+        schedule {
+            every month
+        }
+    }
+
+    expense categories {
+        living
+    }
+
+    expense "Rent" {
+        amount 800 EUR
+
+        schedule {
+            every month
+        }
+
+        priority high
+        category living
+    }
+
+    goal "Emergency fund" {
+        amount 10000 EUR
+        current 4000 EUR
+
+        schedule {
+            every month
+            for 5 months
+        }
+
+        priority high
+        payment 20% income
+    }
+
+    plan "Default" {
+        allocate 50% of remaining to "Emergency fund"
+    }
+}

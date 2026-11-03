@@ -1,0 +1,38 @@
+budget "Savings Shortfall Test" {
+    baseCurrency RSD
+
+    account {
+        "Main" 20000 RSD default
+        "Emergency Fund" 50000 RSD savings
+    }
+
+    income "Salary" {
+        amount 40000 RSD
+        schedule { every month }
+    }
+
+    expense categories { survival }
+
+    // Deliberately larger than income + starting balance, so the
+    // must-pay debt below can't be fully funded from ordinary cash flow.
+    expense "Rent" {
+        amount 55000 RSD
+        schedule { every month }
+        priority high
+        category survival
+    }
+
+    debt "Critical loan" {
+        amount 30000 RSD
+        payment 20000 RSD
+        priority must pay
+        schedule {
+            every month
+            for 6 months
+        }
+    }
+
+    plan "Buffer" {
+        coverShortfallsFrom "Emergency Fund" for priority must pay, high
+    }
+}

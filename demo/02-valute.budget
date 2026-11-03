@@ -1,0 +1,33 @@
+budget "02 - Valute i izbor racuna" {
+    baseCurrency RSD
+    exchangeRate EUR RSD 100
+    exchangeRate USD EUR 0.8
+    account {
+        "Kes" 0 RSD
+        "Banka" 0 RSD default
+        "Devizni" 0 EUR
+    }
+    income "Plata" { 
+        amount 1000 EUR 
+    }
+    income "Honorar" { 
+        amount 100 USD 
+        pay to "Devizni" 
+    }
+    expense categories { stanovanje }
+    expense "Kirija" { 
+        amount 200 EUR 
+        priority high 
+        category stanovanje 
+    }
+    goal "Laptop" { 
+        amount 1000 EUR 
+        payment 10% income 
+    }
+    debt "Kurs" { 
+        amount 500 EUR 
+        payment 4000 RSD 
+        pay from "Devizni" 
+    }
+    plan "Stednja" { allocate 10% of income to "Devizni" }
+}

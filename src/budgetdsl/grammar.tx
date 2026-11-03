@@ -1,0 +1,312 @@
+Model:
+    budgets+=Budget
+;
+
+Comment:
+    /\/\/.*$/ | /\/\*(.|\n)*?\*\//
+;
+
+Budget:
+    'budget' name=STRING '{'
+        baseCurrency=BaseCurrencyDecl?
+        exchangeRates+=ExchangeRateDecl*
+        statements+=BudgetStatement*
+    '}'
+;
+
+BudgetStatement:
+      account=AccountBlock
+    | income=Income
+    | expenseCategories=ExpenseCategoriesBlock
+    | expense=Expense
+    | limit=Limit
+    | rule=Rule
+    | debt=Debt
+    | goal=Goal
+    | plan=Plan
+;
+
+Currency:
+    'RSD' | 'EUR' | 'USD' | 'GBP' | 'CHF'
+;
+
+MoneyAmount:
+    value=NUMBER currency=Currency
+;
+
+BaseCurrencyDecl:
+    'baseCurrency' currency=Currency
+;
+
+ExchangeRateDecl:
+    'exchangeRate' from=Currency to=Currency rate=NUMBER
+;
+
+AccountBlock:
+    'account' '{' items+=AccountItem* '}'
+;
+
+AccountItem:
+    name=STRING amount=MoneyAmount isDefault='default'? isSavings='savings'?
+;
+
+PayFrom:
+    'pay' 'from' accounts+=STRING[',']
+;
+
+PayTo:
+    'pay' 'to' account=STRING
+;
+
+Priority:
+    'priority' level=PriorityLevel
+;
+
+PriorityLevel:
+    'high' | 'medium' | 'low' | 'must pay'
+;
+
+Income:
+    'income' name=STRING '{'
+        'amount' amount=MoneyAmount
+        schedule=Schedule?
+        payTo=PayTo?
+    '}'
+;
+
+ExpenseCategoriesBlock:
+    'expense' 'categories' '{'
+        categories+=CategoryDecl[',']
+    '}'
+;
+
+CategoryDecl:
+    name=ID
+;
+
+Expense:
+    'expense' name=STRING '{'
+        'amount' amount=MoneyAmount
+        schedule=Schedule?
+        priority=Priority?
+        'category' category=[CategoryDecl]
+        payFrom=PayFrom?
+    '}'
+;
+
+Limit:
+    'limit' 'category' category=[CategoryDecl]
+    'to' percent=NUMBER '%' 'of' basis=LimitBasis
+;
+
+LimitBasis:
+      'income'
+    | 'expense'
+;
+
+Rule:
+    'rule' name=STRING '{'
+        ('report' reporting=RuleReporting)?
+        whenBlocks+=RuleWhenBlock*
+    '}'
+;
+
+RuleReporting:
+    'once' | 'every month'
+;
+
+RuleWhenBlock:
+    'when' condition=RuleCondition '{'
+        actions+=Action*
+    '}'
+;
+
+RuleCondition:
+      SpentVsLimit
+    | GoalProgressCondition
+    | RemainingCondition
+;
+
+SpentVsLimit:
+    'spent' 'category' '(' category=[CategoryDecl] ')'
+    op=ComparisonOp
+    'limit' 'category' '(' limitCategory=[CategoryDecl] ')'
+;
+
+GoalProgressCondition:
+    'goal' target=STRING 'progress' op=ComparisonOp percent=NUMBER '%'
+;
+
+RemainingCondition:
+    'remaining' currency=Currency op=ComparisonOp amount=MoneyAmount
+;
+
+ComparisonOp:
+      '>='
+    | '<='
+    | '>'
+    | '<'
+    | '=='
+;
+
+Action:
+      NotifyAction
+    | RecommendAction
+;
+
+NotifyAction:
+    'notify' message=STRING
+;
+
+RecommendAction:
+    'recommend' message=STRING
+;
+
+Debt:
+    'debt' name=STRING '{'
+        'amount' amount=MoneyAmount
+        interest=InterestRate?
+        payment=PaymentClause?
+        priority=Priority?
+        schedule=Schedule?
+        payFrom=PayFrom?
+    '}'
+;
+
+InterestRate:
+    'interestRate' percent=NUMBER '%' period=InterestPeriod
+;
+
+InterestPeriod:
+    'annual' | 'monthly'
+;
+
+ContributionSpec:
+      PercentOfIncome
+    | MoneyAmount
+;
+
+PercentOfIncome:
+    percent=NUMBER '%' 'income'
+;
+
+PaymentClause:
+    'payment' spec=ContributionSpec
+;
+
+Goal:
+    'goal' name=STRING '{'
+        'amount' amount=MoneyAmount
+        ('current' current=MoneyAmount)?
+        schedule=Schedule?
+        priority=Priority?
+        payment=PaymentClause?
+        payFrom=PayFrom?
+    '}'
+;
+
+SavingsRate:
+    'savingsRate' percent=NUMBER '%'
+;
+
+DiscretionaryBasis:
+      'income'
+    | 'remaining'
+;
+
+DiscretionaryLimit:
+    'discretionaryLimit' percent=NUMBER '%' 'of' basis=DiscretionaryBasis
+;
+
+AllocationBasis:
+      'remaining'
+    | 'income'
+;
+
+Allocation:
+    'allocate' percent=NUMBER '%' 'of' basis=AllocationBasis 'to' target=STRING
+;
+
+PlanCondition:
+      GoalCompleteCondition
+    | MonthRangeCondition
+;
+
+GoalCompleteCondition:
+    target=STRING 'is' 'complete'
+;
+
+MonthRangeCondition:
+    'time' 'month' 'between' fromMonth=INT 'and' toMonth=INT
+;
+
+PlanPriority:
+    'priority' value=INT
+;
+
+PlanPayment:
+    'payment' target=STRING spec=ContributionSpec
+;
+
+PlanWhenBlock:
+    'when' condition=PlanCondition '{'
+        payments+=PlanPayment*
+        allocations+=Allocation*
+        planPriority=PlanPriority?
+    '}'
+;
+
+CoverShortfall:
+    'coverShortfallsFrom' account=STRING 'for' 'priority' priorities+=PriorityLevel[',']
+;
+
+Plan:
+    'plan' name=STRING '{'
+        savingsRate=SavingsRate?
+        discretionaryLimit=DiscretionaryLimit?
+        payments+=PlanPayment*
+        allocations+=Allocation*
+        whenBlocks+=PlanWhenBlock*
+        coverShortfalls+=CoverShortfall*
+    '}'
+;
+
+TimeUnit:
+    'months'
+    | 'month'
+    |'years'
+    | 'year'
+    | 'weeks'
+    | 'week'
+;
+
+Interval:
+    n=PositiveInterval? unit=TimeUnit
+;
+
+PositiveInterval: /[0-9]+/;
+
+StartClause:
+    'from' date=STRING
+;
+
+Frequency:
+      'once'
+    | 'every' interval=Interval
+;
+
+Duration:
+    'for' n=INT unit=TimeUnit
+;
+
+EndClause:
+      'until' date=STRING
+    | duration=Duration
+;
+Schedule:
+    'schedule' '{'
+        start=StartClause?
+        frequency=Frequency?
+        end=EndClause?
+    '}'
+;

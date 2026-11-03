@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "budgetdsl"
+version = "0.2.0"
+description = "Budget DSL — a textX-based language for simulating a household budget over time"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    { name = "Sara" }
+]
+dependencies = [
+    "textX>=4.0,<5",
+    "click>=8.1,<9",
+    "Jinja2>=3.1,<4",
+    "python-dateutil>=2.9,<3"
+]
+
+[project.optional-dependencies]
+dev = ["build>=1", "ruff>=0.9"]
+
+[project.scripts]
+budgetdsl = "budgetdsl.cli:main"
+
+[project.entry-points."textx_languages"]
+budgetdsl = "budgetdsl.parser:budgetdsl_language"
+
+[project.entry-points."textx_generators"]
+budgetdsl_html = "budgetdsl.generators:html_generator"
+budgetdsl_md = "budgetdsl.generators:md_generator"
+budgetdsl_json = "budgetdsl.generators:json_generator"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+budgetdsl = ["templates/*.html", "grammar.tx"]
+
+[tool.ruff]
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

@@ -1,0 +1,113 @@
+// Demonstrates: a debt small enough to be paid off within the
+// simulated horizon (watch the Plan's `when "Phone" is complete`
+// branch switch on mid-simulation), a low-remaining safety rule, and
+// three currencies reconciled through exchangeRate declarations.
+
+budget "Advanced example" {
+
+    baseCurrency EUR
+    exchangeRate RSD EUR 0.0085
+    exchangeRate USD EUR 0.92
+
+    account {
+        "Main" 2000 EUR
+    }
+
+    income "Salary" {
+        amount 2200 EUR
+        schedule {
+            every month
+        }
+    }
+
+    income "Side gig" {
+        amount 150 USD
+        schedule {
+            every month
+        }
+    }
+
+    expense categories {
+        living, entertainment
+    }
+
+    expense "Rent" {
+        amount 900 EUR
+        schedule {
+            every month
+        }
+        priority high
+        category living
+
+
+    }
+
+    expense "Groceries" {
+        amount 300 EUR
+        schedule {
+            every month
+        }
+        priority high
+        category living
+
+
+    }
+
+    expense "Streaming" {
+        amount 30 EUR
+        schedule {
+            every month
+        }
+        priority low
+        category entertainment
+
+    }
+
+    limit category entertainment to 10% of income
+
+    rule "LowBuffer" {
+        when remaining EUR < 800 EUR {
+            notify "Remaining buffer is below 800 EUR this month."
+            recommend "Delay any non-essential purchases."
+        }
+    }
+
+    // Small enough to be paid off in a handful of months once the plan
+    // starts directing extra payments toward it.
+    debt "Phone" {
+        amount 500 EUR
+        interestRate 12% annual
+        payment 100 EUR
+        priority high
+
+        schedule {
+            every month
+            for 12 months
+        }
+    }
+
+    goal "Travel fund" {
+        amount 2000 EUR
+        current 0 EUR
+        schedule {
+            every month
+            for 10 months
+        }
+        priority low
+        payment 15% income
+
+
+    }
+
+    plan "PayDebtFirst" {
+        savingsRate 20%
+
+        allocate 60% of remaining to "Phone"
+        allocate 40% of remaining to "Travel fund"
+
+        when "Phone" is complete {
+            allocate 100% of remaining to "Travel fund"
+            priority 1
+        }
+    }
+}

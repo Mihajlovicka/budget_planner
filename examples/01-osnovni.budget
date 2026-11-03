@@ -1,0 +1,37 @@
+budget "01 - Osnovni mesecni budzet" {
+    baseCurrency EUR
+    account {
+        "Tekuci" 0 EUR
+        "Rezerva" 500 EUR savings
+    }
+    income "Plata" { 
+        amount 2000 EUR 
+        schedule { 
+            for 3 months 
+        } 
+    }
+
+    expense categories { stanovanje, hrana }
+    expense "Kirija" { 
+        amount 700 EUR 
+        priority must pay 
+        category stanovanje
+    }
+    
+    expense "Hrana" { 
+        amount 300 EUR 
+        priority high 
+        category hrana
+    }
+    
+    goal "Putovanje" { 
+        amount 900 EUR 
+        payment 300 EUR 
+    }
+    
+    debt "Telefon" { 
+        amount 600 EUR 
+        payment 200 EUR 
+        priority high 
+    }
+}

@@ -1,0 +1,34 @@
+budget "03 - Fond i nedostatak novca" {
+    baseCurrency EUR
+    account {
+        "Tekuci" 0 EUR default
+        "Crni fond" 1000 EUR savings
+    }
+    income "Plata" { 
+        amount 500 EUR
+     }
+    expense categories { obavezno, zabava }
+    expense "Kirija" { 
+        amount 650 EUR 
+        priority must pay 
+        category obavezno 
+    }
+    expense "Izlazak" { 
+        amount 50 EUR 
+        priority low 
+        category zabava
+    }
+    goal "Popravka" { 
+        amount 200 EUR 
+        priority high 
+        payment 100 EUR 
+    }
+    debt "Rata" { 
+        amount 200 EUR 
+        payment 100 EUR 
+        priority must pay 
+    }
+    plan "Zastita" {
+        coverShortfallsFrom "Crni fond" for priority must pay, high
+    }
+}

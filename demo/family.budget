@@ -1,0 +1,149 @@
+
+budget "Family budzet" {
+    baseCurrency RSD
+    exchangeRate EUR RSD 117.65
+
+    account {
+        "Raiffeisen" 400000 RSD default
+        "UniCredit devizni" 500 EUR
+        "cash" 10000 RSD
+        "Crni Fond" 0 RSD
+    }
+
+    income "Plata" {
+        amount 160000 RSD
+        schedule {
+            every month
+            until "2026-09-30"
+        }
+    }
+
+    income "Plata2" {
+        amount 180000 RSD
+        schedule {
+            from "2026-10-01"
+            every month
+            until "2027-03-31"
+        }
+    }
+
+    income "Plata3" {
+        amount 200000 RSD
+        schedule {
+            from "2027-04-01"
+            every month
+            
+        }
+    }
+
+    expense categories {
+        survival, entertainment,unexpected_events
+    }
+
+    expense "Rent" {
+        amount 220 EUR
+        schedule {
+            every month
+        }
+        priority high
+        category survival
+    }
+
+    expense "Food" {
+        amount 2500 RSD
+        schedule {
+            every 1 week
+        }
+        priority high
+        category survival
+    }
+
+    expense "Racuni" {
+        amount 24500 RSD
+        schedule {
+            every month
+        }
+        priority high
+        category survival
+    }
+
+    expense "Svadba" {
+        amount 27700 RSD
+        schedule {
+            once
+        }
+        priority medium
+        category unexpected_events
+    }
+
+    goal "Vacation" {
+        amount 1000 EUR
+        current 500 EUR
+        schedule {
+            every month
+            until "2027-08-01"
+        }
+        priority medium
+    }
+
+    goal "Car" {
+        amount 5000 EUR
+        schedule {
+            every month
+            for 1 year
+        }
+        priority medium
+        payment 100 EUR
+    }
+
+    goal "Travel" {
+        amount 50000 RSD
+        schedule {
+            every month
+            until "2026-11-30"
+        }
+        priority high
+        payment 10% income
+        pay from "Raiffeisen"
+    }
+
+
+    debt "Izmisaljeni dug" {
+        amount 10000 RSD
+        payment 100 RSD
+        priority high
+        schedule {
+           every month
+           for 24 months
+        }
+        
+    }
+
+    limit category unexpected_events to 15% of income
+
+    rule "UnexpectedExpencesOverBudget" {
+        when spent category(unexpected_events) > limit category(unexpected_events) {
+            notify "Prekoracen limit za neocekivane troskove"
+        }
+    }
+
+    rule "TravelRisk" {
+        when goal "Travel" progress < 80% {
+            notify "Travel is behind the planned progress."
+            recommend "Increase the monthly Travel contribution."
+        }
+    }
+
+    plan "Plan" {
+
+        allocate 60% of remaining to "Vacation"
+        allocate 30% of remaining to "Car"
+        allocate 10% of remaining to "Travel"
+
+        when "Vacation" is complete {
+            allocate 60% of remaining to "Car"
+            priority 1
+        }
+    }
+   
+}

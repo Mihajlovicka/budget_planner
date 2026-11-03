@@ -1,0 +1,36 @@
+budget "04 - Kamata, plan i pravila" {
+    baseCurrency EUR
+    account { "Tekuci" 0 EUR }
+    income "Plata" { amount 2000 EUR }
+    expense categories { stanovanje }
+    expense "Kirija" { 
+        amount 500 EUR 
+        priority high 
+        category stanovanje 
+    }
+    limit category stanovanje to 20% of income
+    debt "Kredit" { 
+        amount 1000 EUR 
+        interestRate 12% 
+        annual payment 50 EUR
+        priority high 
+    }
+    goal "Odmor" { 
+        amount 1000 EUR 
+        payment 100 EUR 
+    }
+    rule "Limit" {
+        report every month
+        when spent category(stanovanje) > limit category(stanovanje) {
+            notify "Kirija prelazi planirani limit."
+        }
+    }
+    rule "Odmor spreman" {
+        report once
+        when goal "Odmor" progress >= 100% { notify "Novac za odmor je spreman." }
+    }
+    plan "Otplata" {
+        payment "Kredit" 500 EUR
+        when "Kredit" is complete { allocate 50% of remaining to "Odmor" }
+    }
+}

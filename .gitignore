@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+*.md.report
+report.html
+report.json
+.idea/
+.vscode/
+/typst-ftn
+/AGENTS.md
+/scripts/
+!src/budgetdsl/templates/report.html
+.ruff_cache/
