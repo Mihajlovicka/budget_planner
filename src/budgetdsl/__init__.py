@@ -4,7 +4,7 @@ from .exceptions import BudgetDSLError, ParseError, SemanticError, SemanticError
 from .helper import priority_rank
 from .models import MonthlySnapshot, SimulationResult, TargetSnapshot
 from .parser import parse_file
-from .reports import render_html, render_markdown
+from .reports import render_html
 from .semantic import validate, validate_or_raise
 from .simulator import BudgetSimulator, run_simulation
 
@@ -21,7 +21,6 @@ __all__ = [
     "priority_rank",
     "parse_file",
     "render_html",
-    "render_markdown",
     "validate",
     "validate_or_raise",
     "BudgetSimulator",

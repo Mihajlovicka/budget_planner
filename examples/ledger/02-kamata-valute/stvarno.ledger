@@ -1,0 +1,26 @@
+2025/12/31 Pocetni kredit
+    debt:Kredit              -1000 EUR
+    Equity:Opening
+
+2026/01/05 Plata
+    account:Tekuci                    2000 EUR
+    income:Plata
+
+; Stvarni trosak od 200 USD, konverzija u izvestaju koristi kurs iz plana.
+2026/01/10 Nabavka u dolarima
+    expense:hrana                    200 USD
+    account:Devizni
+
+2026/01/15 Uplata za laptop
+    goal:Laptop               100 EUR
+    account:Tekuci
+
+; Kamata povecava dugovanje pre uplate rate.
+2026/01/19 Obracun kamate
+    debt:Kredit                       -10 EUR
+    Obracun:Kamata                     10 EUR
+
+; Cela rata se knjizi kao jedna uplata na dugovanje.
+2026/01/20 Rata kredita
+    debt:Kredit                       200 EUR
+    account:Tekuci                    -200 EUR

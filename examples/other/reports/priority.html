@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Budget simulation — 04 - Kamata, plan i pravila</title>
+<title>Budget simulation — Priority demo</title>
 <style>
   :root {
-    --bg: #0f1115; --panel: #171a21; --text: #e6e9ef; --muted: #9aa3b2;
-    --accent: #4f9dff; --good: #35c46b; --warn: #ffb648; --bad: #ff5d5d;
-    --border: #262b36;
+    --bg: #eef2fa; --panel: #fffcfd; --text: #302d40; --muted: #59566a;
+    --accent: #355a93; --good: #246749; --warn: #88540e; --bad: #883552;
+    --border: #d6d2df;
   }
   * { box-sizing: border-box; }
   body {
-    background: var(--bg); color: var(--text);
+    background: var(--bg); background-image: linear-gradient(90deg, #edf2fa, #f3eff6 50%, #f8edf1); color: var(--text);
     font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
     margin: 0; padding: 2rem; line-height: 1.5;
   }
@@ -22,7 +22,7 @@
   table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
   th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
   th { color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.03em; }
-  tr:hover td { background: #1c202a; }
+  tr:hover td { background: #f2eaf1; }
   .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.3rem; margin-top: 0.75rem; }
   .bar { font-family: monospace; letter-spacing: -1px; color: var(--accent); }
   .pill { display: inline-block; padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
@@ -48,24 +48,24 @@
 <body>
 <div class="wrap">
 
-  <h1>Budget simulation — 04 - Kamata, plan i pravila</h1>
+  <h1>Budget simulation — Priority demo</h1>
   <div class="subtitle">
-    Simulated horizon: 6 month(s)
+    Simulated horizon: 3 month(s)
      • Base currency: EUR
   </div>
 
   <div class="tiles">
     <div class="tile">
       <div class="label">Avg. monthly income</div>
-      <div class="value">2000.00 EUR</div>
+      <div class="value">1000.00 EUR</div>
     </div>
     <div class="tile">
       <div class="label">Avg. monthly expenses</div>
-      <div class="value">500.00 EUR</div>
+      <div class="value">1000.00 EUR</div>
     </div>
     <div class="tile">
       <div class="label">Avg. to goals/debts</div>
-      <div class="value">335.88 EUR</div>
+      <div class="value">0.00 EUR</div>
     </div>
     <div class="tile status-bad">
       <div class="label">Status</div>
@@ -85,16 +85,16 @@
     
       <tr>
         <td>1</td>
-        <td>01.09.2026.</td>
-        <td>2000.00 EUR<br></td>
-        <td>500.00 EUR<br></td>
-        <td>900.00 EUR<br></td>
+        <td>01.01.2026.</td>
+        <td>1000.00 EUR<br></td>
+        <td>1000.00 EUR<br></td>
+        <td>0.00 EUR<br></td>
         <td class="muted">
           
             
-              ⚠ WARNING: category stanovanje exceeds its limit by 100.00 EUR.<br>
+              ⚠ WARNING: expense &#39;Vacation&#39; shortfall 500.00 EUR (paid 0.00/500.00).<br>
             
-              Limit: Kirija prelazi planirani limit.<br>
+              ⚠ WARNING: debt &#39;Credit Card&#39; shortfall 50.00 EUR (paid 0.00/50.00).<br>
             
           
         </td>
@@ -102,16 +102,16 @@
     
       <tr>
         <td>2</td>
-        <td>01.10.2026.</td>
-        <td>2000.00 EUR<br></td>
-        <td>500.00 EUR<br></td>
-        <td>1800.00 EUR<br></td>
+        <td>01.02.2026.</td>
+        <td>1000.00 EUR<br></td>
+        <td>1000.00 EUR<br></td>
+        <td>0.00 EUR<br></td>
         <td class="muted">
           
             
-              ⚠ WARNING: category stanovanje exceeds its limit by 100.00 EUR.<br>
+              ⚠ WARNING: expense &#39;Vacation&#39; shortfall 500.00 EUR (paid 0.00/500.00).<br>
             
-              Limit: Kirija prelazi planirani limit.<br>
+              ⚠ WARNING: debt &#39;Credit Card&#39; shortfall 50.00 EUR (paid 0.00/50.00).<br>
             
           
         </td>
@@ -119,73 +119,16 @@
     
       <tr>
         <td>3</td>
-        <td>01.11.2026.</td>
-        <td>2000.00 EUR<br></td>
-        <td>500.00 EUR<br></td>
-        <td>2484.75 EUR<br></td>
+        <td>01.03.2026.</td>
+        <td>1000.00 EUR<br></td>
+        <td>1000.00 EUR<br></td>
+        <td>0.00 EUR<br></td>
         <td class="muted">
           
             
-              ⚠ WARNING: category stanovanje exceeds its limit by 100.00 EUR.<br>
+              ⚠ WARNING: expense &#39;Vacation&#39; shortfall 500.00 EUR (paid 0.00/500.00).<br>
             
-              🎉 Kredit paid off<br>
-            
-              ✅ Odmor reached<br>
-            
-              Limit: Kirija prelazi planirani limit.<br>
-            
-              Odmor spreman: Novac za odmor je spreman.<br>
-            
-          
-        </td>
-      </tr>
-    
-      <tr>
-        <td>4</td>
-        <td>01.12.2026.</td>
-        <td>2000.00 EUR<br></td>
-        <td>500.00 EUR<br></td>
-        <td>3984.75 EUR<br></td>
-        <td class="muted">
-          
-            
-              ⚠ WARNING: category stanovanje exceeds its limit by 100.00 EUR.<br>
-            
-              Limit: Kirija prelazi planirani limit.<br>
-            
-          
-        </td>
-      </tr>
-    
-      <tr>
-        <td>5</td>
-        <td>01.01.2027.</td>
-        <td>2000.00 EUR<br></td>
-        <td>500.00 EUR<br></td>
-        <td>5484.75 EUR<br></td>
-        <td class="muted">
-          
-            
-              ⚠ WARNING: category stanovanje exceeds its limit by 100.00 EUR.<br>
-            
-              Limit: Kirija prelazi planirani limit.<br>
-            
-          
-        </td>
-      </tr>
-    
-      <tr>
-        <td>6</td>
-        <td>01.02.2027.</td>
-        <td>2000.00 EUR<br></td>
-        <td>500.00 EUR<br></td>
-        <td>6984.75 EUR<br></td>
-        <td class="muted">
-          
-            
-              ⚠ WARNING: category stanovanje exceeds its limit by 100.00 EUR.<br>
-            
-              Limit: Kirija prelazi planirani limit.<br>
+              ⚠ WARNING: debt &#39;Credit Card&#39; shortfall 50.00 EUR (paid 0.00/50.00).<br>
             
           
         </td>
@@ -198,121 +141,72 @@
   <table>
     <thead><tr><th>Expense</th><th>Category</th><th>Planned</th><th>Paid</th><th>Shortfall</th></tr></thead>
     <tbody><tr>
-      <td>Kirija</td><td>stanovanje</td>
+      <td>Rent</td><td>living</td>
       <td>3000.00 EUR</td>
       <td>3000.00 EUR</td>
       <td>0.00 EUR</td>
+    </tr><tr>
+      <td>Vacation</td><td>travel</td>
+      <td>1500.00 EUR</td>
+      <td>0.00 EUR</td>
+      <td>1500.00 EUR</td>
     </tr></tbody>
   </table>
 
   <h2>Monthly details</h2>
   
   <details class="panel" >
-    <summary>2026-09 - expenses and money movements</summary>
+    <summary>2026-01 - expenses and money movements</summary>
     <table><thead><tr><th>Expense</th><th>Planned</th><th>Paid</th><th>Shortfall</th></tr></thead>
-    <tbody><tr><td>Kirija</td>
-      <td>500.00 EUR</td><td>500.00 EUR</td>
-      <td>0.00 EUR</td></tr></tbody></table>
-    <table><thead><tr><th>From</th><th>To</th><th>Debited</th><th>Applied</th></tr></thead>
-    <tbody><tr><td>Plata</td><td>Tekuci</td>
-      <td>2000.00 EUR</td>
-      <td>2000.00 EUR</td></tr><tr><td>Tekuci</td><td>Kirija</td>
-      <td>500.00 EUR</td>
-      <td>500.00 EUR</td></tr><tr><td>Tekuci</td><td>Kredit</td>
-      <td>500.00 EUR</td>
-      <td>500.00 EUR</td></tr><tr><td>Tekuci</td><td>Odmor</td>
-      <td>100.00 EUR</td>
-      <td>100.00 EUR</td></tr></tbody></table>
-    <table><thead><tr><th>Debt</th><th>Opening balance</th><th>Interest</th><th>Payment</th><th>Closing balance</th></tr></thead>
-    <tbody><tr><td>Kredit</td><td>1000.00 EUR</td><td>10.00 EUR</td><td>500.00 EUR</td><td>510.00 EUR</td></tr></tbody></table>
-  </details>
-  
-  <details class="panel" >
-    <summary>2026-10 - expenses and money movements</summary>
-    <table><thead><tr><th>Expense</th><th>Planned</th><th>Paid</th><th>Shortfall</th></tr></thead>
-    <tbody><tr><td>Kirija</td>
-      <td>500.00 EUR</td><td>500.00 EUR</td>
-      <td>0.00 EUR</td></tr></tbody></table>
-    <table><thead><tr><th>From</th><th>To</th><th>Debited</th><th>Applied</th></tr></thead>
-    <tbody><tr><td>Plata</td><td>Tekuci</td>
-      <td>2000.00 EUR</td>
-      <td>2000.00 EUR</td></tr><tr><td>Tekuci</td><td>Kirija</td>
-      <td>500.00 EUR</td>
-      <td>500.00 EUR</td></tr><tr><td>Tekuci</td><td>Kredit</td>
-      <td>500.00 EUR</td>
-      <td>500.00 EUR</td></tr><tr><td>Tekuci</td><td>Odmor</td>
-      <td>100.00 EUR</td>
-      <td>100.00 EUR</td></tr></tbody></table>
-    <table><thead><tr><th>Debt</th><th>Opening balance</th><th>Interest</th><th>Payment</th><th>Closing balance</th></tr></thead>
-    <tbody><tr><td>Kredit</td><td>510.00 EUR</td><td>5.10 EUR</td><td>500.00 EUR</td><td>15.10 EUR</td></tr></tbody></table>
-  </details>
-  
-  <details class="panel" >
-    <summary>2026-11 - expenses and money movements</summary>
-    <table><thead><tr><th>Expense</th><th>Planned</th><th>Paid</th><th>Shortfall</th></tr></thead>
-    <tbody><tr><td>Kirija</td>
-      <td>500.00 EUR</td><td>500.00 EUR</td>
-      <td>0.00 EUR</td></tr></tbody></table>
-    <table><thead><tr><th>From</th><th>To</th><th>Debited</th><th>Applied</th></tr></thead>
-    <tbody><tr><td>Plata</td><td>Tekuci</td>
-      <td>2000.00 EUR</td>
-      <td>2000.00 EUR</td></tr><tr><td>Tekuci</td><td>Kirija</td>
-      <td>500.00 EUR</td>
-      <td>500.00 EUR</td></tr><tr><td>Tekuci</td><td>Kredit</td>
-      <td>15.25 EUR</td>
-      <td>15.25 EUR</td></tr><tr><td>Tekuci</td><td>Odmor</td>
-      <td>800.00 EUR</td>
-      <td>800.00 EUR</td></tr></tbody></table>
-    <table><thead><tr><th>Debt</th><th>Opening balance</th><th>Interest</th><th>Payment</th><th>Closing balance</th></tr></thead>
-    <tbody><tr><td>Kredit</td><td>15.10 EUR</td><td>0.15 EUR</td><td>15.25 EUR</td><td>0.00 EUR</td></tr></tbody></table>
-  </details>
-  
-  <details class="panel" >
-    <summary>2026-12 - expenses and money movements</summary>
-    <table><thead><tr><th>Expense</th><th>Planned</th><th>Paid</th><th>Shortfall</th></tr></thead>
-    <tbody><tr><td>Kirija</td>
-      <td>500.00 EUR</td><td>500.00 EUR</td>
-      <td>0.00 EUR</td></tr></tbody></table>
-    <table><thead><tr><th>From</th><th>To</th><th>Debited</th><th>Applied</th></tr></thead>
-    <tbody><tr><td>Plata</td><td>Tekuci</td>
-      <td>2000.00 EUR</td>
-      <td>2000.00 EUR</td></tr><tr><td>Tekuci</td><td>Kirija</td>
-      <td>500.00 EUR</td>
+    <tbody><tr><td>Rent</td>
+      <td>1000.00 EUR</td><td>1000.00 EUR</td>
+      <td>0.00 EUR</td></tr><tr><td>Vacation</td>
+      <td>500.00 EUR</td><td>0.00 EUR</td>
       <td>500.00 EUR</td></tr></tbody></table>
+    <table><thead><tr><th>From</th><th>To</th><th>Debited</th><th>Applied</th></tr></thead>
+    <tbody><tr><td>Salary</td><td>Operating</td>
+      <td>1000.00 EUR</td>
+      <td>1000.00 EUR</td></tr><tr><td>Operating</td><td>Rent</td>
+      <td>1000.00 EUR</td>
+      <td>1000.00 EUR</td></tr></tbody></table>
     <table><thead><tr><th>Debt</th><th>Opening balance</th><th>Interest</th><th>Payment</th><th>Closing balance</th></tr></thead>
-    <tbody><tr><td>Kredit</td><td>0.00 EUR</td><td>0.00 EUR</td><td>0.00 EUR</td><td>0.00 EUR</td></tr></tbody></table>
+    <tbody><tr><td>Credit Card</td><td>500.00 EUR</td><td>5.00 EUR</td><td>0.00 EUR</td><td>505.00 EUR</td></tr></tbody></table>
   </details>
   
   <details class="panel" >
-    <summary>2027-01 - expenses and money movements</summary>
+    <summary>2026-02 - expenses and money movements</summary>
     <table><thead><tr><th>Expense</th><th>Planned</th><th>Paid</th><th>Shortfall</th></tr></thead>
-    <tbody><tr><td>Kirija</td>
-      <td>500.00 EUR</td><td>500.00 EUR</td>
-      <td>0.00 EUR</td></tr></tbody></table>
-    <table><thead><tr><th>From</th><th>To</th><th>Debited</th><th>Applied</th></tr></thead>
-    <tbody><tr><td>Plata</td><td>Tekuci</td>
-      <td>2000.00 EUR</td>
-      <td>2000.00 EUR</td></tr><tr><td>Tekuci</td><td>Kirija</td>
-      <td>500.00 EUR</td>
+    <tbody><tr><td>Rent</td>
+      <td>1000.00 EUR</td><td>1000.00 EUR</td>
+      <td>0.00 EUR</td></tr><tr><td>Vacation</td>
+      <td>500.00 EUR</td><td>0.00 EUR</td>
       <td>500.00 EUR</td></tr></tbody></table>
+    <table><thead><tr><th>From</th><th>To</th><th>Debited</th><th>Applied</th></tr></thead>
+    <tbody><tr><td>Salary</td><td>Operating</td>
+      <td>1000.00 EUR</td>
+      <td>1000.00 EUR</td></tr><tr><td>Operating</td><td>Rent</td>
+      <td>1000.00 EUR</td>
+      <td>1000.00 EUR</td></tr></tbody></table>
     <table><thead><tr><th>Debt</th><th>Opening balance</th><th>Interest</th><th>Payment</th><th>Closing balance</th></tr></thead>
-    <tbody><tr><td>Kredit</td><td>0.00 EUR</td><td>0.00 EUR</td><td>0.00 EUR</td><td>0.00 EUR</td></tr></tbody></table>
+    <tbody><tr><td>Credit Card</td><td>505.00 EUR</td><td>5.05 EUR</td><td>0.00 EUR</td><td>510.05 EUR</td></tr></tbody></table>
   </details>
   
   <details class="panel" >
-    <summary>2027-02 - expenses and money movements</summary>
+    <summary>2026-03 - expenses and money movements</summary>
     <table><thead><tr><th>Expense</th><th>Planned</th><th>Paid</th><th>Shortfall</th></tr></thead>
-    <tbody><tr><td>Kirija</td>
-      <td>500.00 EUR</td><td>500.00 EUR</td>
-      <td>0.00 EUR</td></tr></tbody></table>
-    <table><thead><tr><th>From</th><th>To</th><th>Debited</th><th>Applied</th></tr></thead>
-    <tbody><tr><td>Plata</td><td>Tekuci</td>
-      <td>2000.00 EUR</td>
-      <td>2000.00 EUR</td></tr><tr><td>Tekuci</td><td>Kirija</td>
-      <td>500.00 EUR</td>
+    <tbody><tr><td>Rent</td>
+      <td>1000.00 EUR</td><td>1000.00 EUR</td>
+      <td>0.00 EUR</td></tr><tr><td>Vacation</td>
+      <td>500.00 EUR</td><td>0.00 EUR</td>
       <td>500.00 EUR</td></tr></tbody></table>
+    <table><thead><tr><th>From</th><th>To</th><th>Debited</th><th>Applied</th></tr></thead>
+    <tbody><tr><td>Salary</td><td>Operating</td>
+      <td>1000.00 EUR</td>
+      <td>1000.00 EUR</td></tr><tr><td>Operating</td><td>Rent</td>
+      <td>1000.00 EUR</td>
+      <td>1000.00 EUR</td></tr></tbody></table>
     <table><thead><tr><th>Debt</th><th>Opening balance</th><th>Interest</th><th>Payment</th><th>Closing balance</th></tr></thead>
-    <tbody><tr><td>Kredit</td><td>0.00 EUR</td><td>0.00 EUR</td><td>0.00 EUR</td><td>0.00 EUR</td></tr></tbody></table>
+    <tbody><tr><td>Credit Card</td><td>510.05 EUR</td><td>5.10 EUR</td><td>0.00 EUR</td><td>515.15 EUR</td></tr></tbody></table>
   </details>
   
 
@@ -321,7 +215,7 @@
     <thead><tr><th>Account</th><th>Opening balance</th><th>Closing balance</th></tr></thead>
     <tbody>
     
-      <tr><td>Tekuci</td><td>0.00 EUR<br></td><td>6984.75 EUR<br></td></tr>
+      <tr><td>Operating</td><td>0.00 EUR<br></td><td>0.00 EUR<br></td></tr>
     
     </tbody>
   </table>
@@ -335,15 +229,28 @@
       
       
       <tr>
-        <td>Odmor</td>
-        <td><span class="bar">████████████████████</span> 100.0%</td>
-        <td>1000.00 EUR</td>
-        <td>1000.00 EUR</td>
+        <td>Emergency fund</td>
+        <td><span class="bar">░░░░░░░░░░░░░░░░░░░░</span> 0.0%</td>
+        <td>0.00 EUR</td>
+        <td>500.00 EUR</td>
         <td>
           
-            
-              <span class="pill good">✓ month 3 (no deadline)</span>
-            
+            <span class="muted">—</span>
+          
+        </td>
+        <td>high</td>
+      </tr>
+    
+      
+      
+      <tr>
+        <td>Vacation fund</td>
+        <td><span class="bar">░░░░░░░░░░░░░░░░░░░░</span> 0.0%</td>
+        <td>0.00 EUR</td>
+        <td>500.00 EUR</td>
+        <td>
+          
+            <span class="muted">—</span>
           
         </td>
         <td>low</td>
@@ -361,12 +268,12 @@
     
       
       <tr>
-        <td>Kredit</td>
-        <td><span class="bar">████████████████████</span> 100.0%</td>
-        <td>0.00 EUR</td>
-        <td>1000.00 EUR</td>
-        <td>15.25 EUR</td>
-        <td><span class="pill good">month 3</span></td>
+        <td>Credit Card</td>
+        <td><span class="bar">░░░░░░░░░░░░░░░░░░░░</span> 0.0%</td>
+        <td>515.15 EUR</td>
+        <td>500.00 EUR</td>
+        <td>15.15 EUR</td>
+        <td><span class="pill warn">beyond horizon</span></td>
       </tr>
     
     </tbody>
@@ -378,25 +285,7 @@
     
     
     
-      <ul>
-      
-        
-        
-        <li>
-          <strong>Limit</strong> —
-          <span class="rule-fired">messages in month(s): 1, 2, 3, 4, 5, 6</span>
-          
-        </li>
-      
-        
-        
-        <li>
-          <strong>Odmor spreman</strong> —
-          <span class="rule-fired">messages in month(s): 3</span>
-          
-        </li>
-      
-      </ul>
+      <p class="muted">No rules declared.</p>
     
   </div>
 
@@ -411,9 +300,9 @@
     }
 
     const series = [
-      { key: 'Income', values: chartData.income || [], color: '#4f9dff' },
-      { key: 'Expenses', values: chartData.expenses || [], color: '#ff5d5d' },
-      { key: 'To goals/debts', values: chartData.contributions || [], color: '#35c46b' },
+      { key: 'Income', values: chartData.income || [], color: '#355a93' },
+      { key: 'Expenses', values: chartData.expenses || [], color: '#883552' },
+      { key: 'To goals/debts', values: chartData.contributions || [], color: '#246749' },
     ];
 
     const width = 860;
@@ -441,14 +330,14 @@
       line.setAttribute('x2', width - margin.right);
       line.setAttribute('y1', y);
       line.setAttribute('y2', y);
-      line.setAttribute('stroke', '#262b36');
+      line.setAttribute('stroke', '#d6d2df');
       line.setAttribute('stroke-width', '1');
       svg.appendChild(line);
 
       const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
       label.setAttribute('x', 8);
       label.setAttribute('y', y + 4);
-      label.setAttribute('fill', '#9aa3b2');
+      label.setAttribute('fill', '#59566a');
       label.setAttribute('font-size', '11');
       label.textContent = `${Math.round(value)}`;
       svg.appendChild(label);
@@ -460,7 +349,7 @@
       txt.setAttribute('x', x);
       txt.setAttribute('y', height - 12);
       txt.setAttribute('text-anchor', 'middle');
-      txt.setAttribute('fill', '#9aa3b2');
+      txt.setAttribute('fill', '#59566a');
       txt.setAttribute('font-size', '11');
       txt.textContent = `M${label}`;
       svg.appendChild(txt);
@@ -502,7 +391,7 @@
       const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
       label.setAttribute('x', width - 112);
       label.setAttribute('y', itemY + 4);
-      label.setAttribute('fill', '#e6e9ef');
+      label.setAttribute('fill', '#302d40');
       label.setAttribute('font-size', '12');
       label.textContent = dataset.key;
       legend.appendChild(label);
@@ -513,7 +402,7 @@
     container.appendChild(svg);
   }
 
-  const chartData = {"labels": [1, 2, 3, 4, 5, 6], "income": [2000.0, 2000.0, 2000.0, 2000.0, 2000.0, 2000.0], "expenses": [500.0, 500.0, 500.0, 500.0, 500.0, 500.0], "contributions": [600.0, 600.0, 815.25, 0.0, 0.0, 0.0]};
+  const chartData = {"labels": [1, 2, 3], "income": [1000.0, 1000.0, 1000.0], "expenses": [1000.0, 1000.0, 1000.0], "contributions": [0.0, 0.0, 0.0]};
   const chartContainer = document.getElementById('overview-chart');
   drawBudgetChart(chartContainer, chartData);
 </script>

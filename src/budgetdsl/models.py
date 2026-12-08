@@ -51,6 +51,7 @@ class AllocationRecord:
     percent: Decimal
     status: str
     reason: str
+    requested: Optional[Money] = None
 
 
 @dataclass

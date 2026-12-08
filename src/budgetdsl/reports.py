@@ -1,10 +1,12 @@
-"Report generation: turns a SimulationResult (the interpreter's output) into human-readable Markdown or HTML."
+"Generate HTML and JSON reports from simulation results."
 
 from __future__ import annotations
 
 import json
 from decimal import Decimal
 from pathlib import Path
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from .models import SimulationResult
 
@@ -17,12 +19,6 @@ def progress_bar(pct: Decimal, width: int = 20) -> str:
     pct = max(D(0), min(D(100), pct))
     filled = int((pct / D(100)) * width)
     return "█" * filled + "░" * (width - filled)
-
-
-def _fmt_money_dict(d_: dict) -> str:
-    if not d_:
-        return "—"
-    return ", ".join(f"{v:.2f} {c}" for c, v in sorted(d_.items()))
 
 
 _TROUBLE_MARKERS = ("warning", "critical")
@@ -111,179 +107,8 @@ def compute_month_notes(result: SimulationResult) -> list:
     return notes_per_month
 
 
-def render_markdown(result: SimulationResult, full_log: bool = False) -> str:
-    lines = [
-        f"# Budget simulation — {result.budget_name}",
-        "",
-        f"**Simulated horizon:** {len(result.months)} month(s)"
-        + (
-            f"  •  **Base currency:** {result.base_currency}"
-            if result.base_currency
-            else ""
-        ),
-        "",
-    ]
-
-    last = result.months[-1]
-
-    summary = compute_summary(result)
-    base = result.base_currency or ""
-
-    def _fmt_avg(v):
-        return f"{v:.2f} {base}" if v is not None else "—"
-
-    status_label = (
-        "🟢 Plan on track"
-        if summary["status"] == "on_track"
-        else "🔴 Plan needs attention"
-    )
-
-    lines += ["## Overview", ""]
-    lines += [
-        "| Avg. monthly income | Avg. monthly expenses | Avg. to goals/debts | Status |",
-        "|---|---|---|---|",
-        f"| {_fmt_avg(summary['avg_income'])} | {_fmt_avg(summary['avg_expenses'])} | "
-        f"{_fmt_avg(summary['avg_contributions'])} | {status_label} |",
-        "",
-    ]
-
-    lines += ["## Month-by-month overview", ""]
-    lines += [
-        "| Month | Income | Expenses | Remaining | Notes |",
-        "|---|---|---|---|---|",
-    ]
-    all_notes = compute_month_notes(result)
-    for m, notes in zip(result.months, all_notes):
-        lines.append(
-            f"| {m.index} | {_fmt_money_dict(m.income)} | {_fmt_money_dict(m.expenses)} | "
-            f"{_fmt_money_dict(m.remaining)} | {', '.join(notes) if notes else '—'} |"
-        )
-
-    lines += [
-        "",
-        "## Expenses",
-        "",
-        "| Expense | Category | Planned | Paid | Shortfall |",
-        "|---|---|---:|---:|---:|",
-    ]
-    for e in expense_summary(result):
-        lines.append(
-            f"| {e['name']} | {e['category']} | {e['planned']:.2f} {e['currency']} | {e['paid']:.2f} {e['currency']} | {e['shortfall']:.2f} {e['currency']} |"
-        )
-
-    lines += [
-        "",
-        "## Accounts",
-        "",
-        "| Account | Opening balance | Closing balance |",
-        "|---|---:|---:|",
-    ]
-    for name, balances in last.accounts.items():
-        opening = _fmt_money_dict(result.initial_accounts.get(name, {}))
-        lines.append(f"| {name} | {opening} | {_fmt_money_dict(balances)} |")
-
-    lines += ["", "## Goals", ""]
-    if not last.goals:
-        lines.append("_No goals declared._")
-    else:
-        lines += [
-            "| Goal | Progress | Saved | Target | Completed/Planned | Priority |",
-            "|---|---:|---:|---:|---|---|",
-        ]
-        for g in last.goals:
-            completion_month = result.goal_completion_month(g.name)
-            planned_month = result.goal_completion_planned_month(g.name)
-            if completion_month and planned_month:
-                completed = f"month {completion_month}/{planned_month}"
-            elif completion_month:
-                completed = f"month {completion_month} (no deadline)"
-            else:
-                completed = "—"
-            lines.append(
-                f"| {g.name} | {progress_bar(g.progress_pct)} "
-                f"**{g.progress_pct.quantize(D('0.1'))}%** | "
-                f"{g.current:.2f} {g.currency} | {g.target:.2f} {g.currency} | "
-                f"{completed} | {g.priority} |"
-            )
-
-    lines += ["", "## Debts", ""]
-    if not last.debts:
-        lines.append("_No debts declared._")
-    else:
-        lines += [
-            "| Debt | Progress | Balance now | Original | Interest accrued | Payoff month |",
-            "|---|---:|---:|---:|---:|---|",
-        ]
-        for dtgt in last.debts:
-            payoff_month = result.debt_payoff_month(dtgt.name)
-            payoff = f"month {payoff_month}" if payoff_month else "not within horizon"
-            interest = dtgt.extra.get("totalInterestAccrued", D(0))
-            lines.append(
-                f"| {dtgt.name} | {progress_bar(dtgt.progress_pct)} "
-                f"**{dtgt.progress_pct.quantize(D('0.1'))}%** | "
-                f"{dtgt.extra['balance']:.2f} {dtgt.currency} | "
-                f"{dtgt.target:.2f} {dtgt.currency} | {interest:.2f} {dtgt.currency} | {payoff} |"
-            )
-
-    lines += ["", "## Rule notifications", ""]
-    rule_names = {r.name for m in result.months for r in m.rules}
-    if not rule_names:
-        lines.append("_No rules declared._")
-    else:
-        for name in sorted(rule_names):
-            fired_months = [
-                m.index
-                for m in result.months
-                for r in m.rules
-                if r.name == name and r.messages
-            ]
-            if fired_months:
-                lines.append(
-                    f"- **{name}** — 🔴 messages in month(s): {', '.join(map(str, fired_months))}"
-                )
-            else:
-                lines.append(f"- **{name}** — 🟢 no messages")
-
-    if full_log:
-        lines += ["", "## Full monthly log", ""]
-        for m in result.months:
-            lines += [f"### {m.label}", ""]
-            lines.append(f"- Income: {_fmt_money_dict(m.income)}")
-            lines.append(f"- Expenses: {_fmt_money_dict(m.expenses)}")
-            lines.append(f"- Remaining: {_fmt_money_dict(m.remaining)}")
-            if m.remaining_in_base is not None:
-                lines.append(
-                    f"- Remaining (≈ base currency): {m.remaining_in_base:.2f} {result.base_currency}"
-                )
-            if m.accounts:
-                lines.append("- Accounts:")
-                for name, balances in m.accounts.items():
-                    lines.append(f"  - {name}: {_fmt_money_dict(balances)}")
-            if m.transactions:
-                lines.append("- Money movements:")
-                for t in m.transactions:
-                    lines.append(
-                        f"  - {t['source']} -> {t['target']}: {t['source_amount']:.2f} {t['source_currency']} -> {t['amount']:.2f} {t['currency']}"
-                    )
-            if m.allocations:
-                lines.append("- Allocations:")
-                for a in m.allocations:
-                    icon = "✅" if a.status in ("allocated", "converted") else "⚠️"
-                    lines.append(f"  - {icon} {a.reason}")
-            lines.append("")
-
-    lines += ["", "---", "", "_Generated by the Budget DSL interpreter._"]
-    return "\n".join(lines)
-
-
 def render_html(result: SimulationResult, full_log: bool = False) -> str:
     "Render simulation results as user reports."
-    try:
-        from jinja2 import Environment, FileSystemLoader, select_autoescape
-    except ImportError:
-        markdown = render_markdown(result, full_log=full_log)
-        return f"<html><body><pre>{markdown}</pre></body></html>"
-
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATES_DIR)),
         autoescape=select_autoescape(["html"]),

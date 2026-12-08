@@ -5,13 +5,13 @@
 <title>Budget simulation — {{ result.budget_name }}</title>
 <style>
   :root {
-    --bg: #0f1115; --panel: #171a21; --text: #e6e9ef; --muted: #9aa3b2;
-    --accent: #4f9dff; --good: #35c46b; --warn: #ffb648; --bad: #ff5d5d;
-    --border: #262b36;
+    --bg: #eef2fa; --panel: #fffcfd; --text: #302d40; --muted: #59566a;
+    --accent: #355a93; --good: #246749; --warn: #88540e; --bad: #883552;
+    --border: #d6d2df;
   }
   * { box-sizing: border-box; }
   body {
-    background: var(--bg); color: var(--text);
+    background: var(--bg); background-image: linear-gradient(90deg, #edf2fa, #f3eff6 50%, #f8edf1); color: var(--text);
     font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
     margin: 0; padding: 2rem; line-height: 1.5;
   }
@@ -22,7 +22,7 @@
   table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
   th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
   th { color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.03em; }
-  tr:hover td { background: #1c202a; }
+  tr:hover td { background: #f2eaf1; }
   .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.3rem; margin-top: 0.75rem; }
   .bar { font-family: monospace; letter-spacing: -1px; color: var(--accent); }
   .pill { display: inline-block; padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
@@ -230,9 +230,9 @@
     }
 
     const series = [
-      { key: 'Income', values: chartData.income || [], color: '#4f9dff' },
-      { key: 'Expenses', values: chartData.expenses || [], color: '#ff5d5d' },
-      { key: 'To goals/debts', values: chartData.contributions || [], color: '#35c46b' },
+      { key: 'Income', values: chartData.income || [], color: '#355a93' },
+      { key: 'Expenses', values: chartData.expenses || [], color: '#883552' },
+      { key: 'To goals/debts', values: chartData.contributions || [], color: '#246749' },
     ];
 
     const width = 860;
@@ -260,14 +260,14 @@
       line.setAttribute('x2', width - margin.right);
       line.setAttribute('y1', y);
       line.setAttribute('y2', y);
-      line.setAttribute('stroke', '#262b36');
+      line.setAttribute('stroke', '#d6d2df');
       line.setAttribute('stroke-width', '1');
       svg.appendChild(line);
 
       const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
       label.setAttribute('x', 8);
       label.setAttribute('y', y + 4);
-      label.setAttribute('fill', '#9aa3b2');
+      label.setAttribute('fill', '#59566a');
       label.setAttribute('font-size', '11');
       label.textContent = `${Math.round(value)}`;
       svg.appendChild(label);
@@ -279,7 +279,7 @@
       txt.setAttribute('x', x);
       txt.setAttribute('y', height - 12);
       txt.setAttribute('text-anchor', 'middle');
-      txt.setAttribute('fill', '#9aa3b2');
+      txt.setAttribute('fill', '#59566a');
       txt.setAttribute('font-size', '11');
       txt.textContent = `M${label}`;
       svg.appendChild(txt);
@@ -321,7 +321,7 @@
       const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
       label.setAttribute('x', width - 112);
       label.setAttribute('y', itemY + 4);
-      label.setAttribute('fill', '#e6e9ef');
+      label.setAttribute('fill', '#302d40');
       label.setAttribute('font-size', '12');
       label.textContent = dataset.key;
       legend.appendChild(label);

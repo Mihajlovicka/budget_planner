@@ -9,9 +9,16 @@ dist/
 report.html
 report.json
 .idea/
-.vscode/
+/.vscode/
+!vscode-budgetdsl/.vscode/
+!vscode-budgetdsl/.vscode/launch.json
+*.vsix
+.ledger-test/
+/.local-checks/
+node_modules/
 /typst-ftn
 /AGENTS.md
 /scripts/
 !src/budgetdsl/templates/report.html
 .ruff_cache/
+/**/package-lock.json

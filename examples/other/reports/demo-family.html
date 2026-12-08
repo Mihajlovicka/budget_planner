@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Budget simulation — 03 - Fond i nedostatak novca</title>
+<title>Budget simulation — Family budzet</title>
 <style>
   :root {
-    --bg: #0f1115; --panel: #171a21; --text: #e6e9ef; --muted: #9aa3b2;
-    --accent: #4f9dff; --good: #35c46b; --warn: #ffb648; --bad: #ff5d5d;
-    --border: #262b36;
+    --bg: #eef2fa; --panel: #fffcfd; --text: #302d40; --muted: #59566a;
+    --accent: #355a93; --good: #246749; --warn: #88540e; --bad: #883552;
+    --border: #d6d2df;
   }
   * { box-sizing: border-box; }
   body {
-    background: var(--bg); color: var(--text);
+    background: var(--bg); background-image: linear-gradient(90deg, #edf2fa, #f3eff6 50%, #f8edf1); color: var(--text);
     font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
     margin: 0; padding: 2rem; line-height: 1.5;
   }
@@ -22,7 +22,7 @@
   table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
   th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
   th { color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.03em; }
-  tr:hover td { background: #1c202a; }
+  tr:hover td { background: #f2eaf1; }
   .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.3rem; margin-top: 0.75rem; }
   .bar { font-family: monospace; letter-spacing: -1px; color: var(--accent); }
   .pill { display: inline-block; padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
@@ -48,24 +48,24 @@
 <body>
 <div class="wrap">
 
-  <h1>Budget simulation — 03 - Fond i nedostatak novca</h1>
+  <h1>Budget simulation — Family budzet</h1>
   <div class="subtitle">
     Simulated horizon: 3 month(s)
-     • Base currency: EUR
+     • Base currency: RSD
   </div>
 
   <div class="tiles">
     <div class="tile">
       <div class="label">Avg. monthly income</div>
-      <div class="value">500.00 EUR</div>
+      <div class="value">160000.00 RSD</div>
     </div>
     <div class="tile">
       <div class="label">Avg. monthly expenses</div>
-      <div class="value">650.00 EUR</div>
+      <div class="value">70449.67 RSD</div>
     </div>
     <div class="tile">
       <div class="label">Avg. to goals/debts</div>
-      <div class="value">133.33 EUR</div>
+      <div class="value">208414.60 RSD</div>
     </div>
     <div class="tile status-bad">
       <div class="label">Status</div>
@@ -85,20 +85,18 @@
     
       <tr>
         <td>1</td>
-        <td>01.09.2026.</td>
-        <td>500.00 EUR<br></td>
-        <td>650.00 EUR<br></td>
-        <td>650.00 EUR<br></td>
+        <td>01.01.2026.</td>
+        <td>160000.00 RSD<br></td>
+        <td>220.00 EUR<br>64700.00 RSD<br></td>
+        <td>111794.34 RSD<br>500.00 EUR<br></td>
         <td class="muted">
           
             
-              ⚠ WARNING: expense &#39;Kirija&#39; used 150.00 EUR from savings &#39;Crni fond&#39;.<br>
+              ⚠ WARNING: category unexpected_events exceeds its limit by 3700.00 RSD.<br>
             
-              ⚠ WARNING: expense &#39;Izlazak&#39; shortfall 50.00 EUR (paid 0.00/50.00).<br>
+              ✅ Vacation reached<br>
             
-              ⚠ WARNING: debt &#39;Rata&#39; used 100.00 EUR from savings &#39;Crni fond&#39;.<br>
-            
-              ⚠ WARNING: goal &#39;Popravka&#39; used 100.00 EUR from savings &#39;Crni fond&#39;.<br>
+              UnexpectedExpencesOverBudget: Prekoracen limit za neocekivane troskove<br>
             
           
         </td>
@@ -106,24 +104,14 @@
     
       <tr>
         <td>2</td>
-        <td>01.10.2026.</td>
-        <td>500.00 EUR<br></td>
-        <td>650.00 EUR<br></td>
-        <td>300.00 EUR<br></td>
+        <td>01.02.2026.</td>
+        <td>160000.00 RSD<br></td>
+        <td>220.00 EUR<br>34500.00 RSD<br></td>
+        <td>65510.65 RSD<br>500.00 EUR<br></td>
         <td class="muted">
           
             
-              ⚠ WARNING: expense &#39;Kirija&#39; used 150.00 EUR from savings &#39;Crni fond&#39;.<br>
-            
-              ⚠ WARNING: expense &#39;Izlazak&#39; shortfall 50.00 EUR (paid 0.00/50.00).<br>
-            
-              ⚠ WARNING: debt &#39;Rata&#39; used 100.00 EUR from savings &#39;Crni fond&#39;.<br>
-            
-              ⚠ WARNING: goal &#39;Popravka&#39; used 100.00 EUR from savings &#39;Crni fond&#39;.<br>
-            
-              🎉 Rata paid off<br>
-            
-              ✅ Popravka reached<br>
+              ✅ Travel reached<br>
             
           
         </td>
@@ -131,17 +119,13 @@
     
       <tr>
         <td>3</td>
-        <td>01.11.2026.</td>
-        <td>500.00 EUR<br></td>
-        <td>650.00 EUR<br></td>
-        <td>150.00 EUR<br></td>
+        <td>01.03.2026.</td>
+        <td>160000.00 RSD<br></td>
+        <td>220.00 EUR<br>34500.00 RSD<br></td>
+        <td>53407.21 RSD<br>500.00 EUR<br></td>
         <td class="muted">
           
-            
-              ⚠ WARNING: expense &#39;Kirija&#39; used 150.00 EUR from savings &#39;Crni fond&#39;.<br>
-            
-              ⚠ WARNING: expense &#39;Izlazak&#39; shortfall 50.00 EUR (paid 0.00/50.00).<br>
-            
+            —
           
         </td>
       </tr>
@@ -153,86 +137,128 @@
   <table>
     <thead><tr><th>Expense</th><th>Category</th><th>Planned</th><th>Paid</th><th>Shortfall</th></tr></thead>
     <tbody><tr>
-      <td>Kirija</td><td>obavezno</td>
-      <td>1950.00 EUR</td>
-      <td>1950.00 EUR</td>
+      <td>Rent</td><td>survival</td>
+      <td>660.00 EUR</td>
+      <td>660.00 EUR</td>
       <td>0.00 EUR</td>
     </tr><tr>
-      <td>Izlazak</td><td>zabava</td>
-      <td>150.00 EUR</td>
-      <td>0.00 EUR</td>
-      <td>150.00 EUR</td>
+      <td>Food</td><td>survival</td>
+      <td>32500.00 RSD</td>
+      <td>32500.00 RSD</td>
+      <td>0.00 RSD</td>
+    </tr><tr>
+      <td>Racuni</td><td>survival</td>
+      <td>73500.00 RSD</td>
+      <td>73500.00 RSD</td>
+      <td>0.00 RSD</td>
+    </tr><tr>
+      <td>Svadba</td><td>unexpected_events</td>
+      <td>27700.00 RSD</td>
+      <td>27700.00 RSD</td>
+      <td>0.00 RSD</td>
     </tr></tbody>
   </table>
 
   <h2>Monthly details</h2>
   
   <details class="panel" >
-    <summary>2026-09 - expenses and money movements</summary>
+    <summary>2026-01 - expenses and money movements</summary>
     <table><thead><tr><th>Expense</th><th>Planned</th><th>Paid</th><th>Shortfall</th></tr></thead>
-    <tbody><tr><td>Kirija</td>
-      <td>650.00 EUR</td><td>650.00 EUR</td>
-      <td>0.00 EUR</td></tr><tr><td>Izlazak</td>
-      <td>50.00 EUR</td><td>0.00 EUR</td>
-      <td>50.00 EUR</td></tr></tbody></table>
+    <tbody><tr><td>Rent</td>
+      <td>220.00 EUR</td><td>220.00 EUR</td>
+      <td>0.00 EUR</td></tr><tr><td>Food</td>
+      <td>12500.00 RSD</td><td>12500.00 RSD</td>
+      <td>0.00 RSD</td></tr><tr><td>Racuni</td>
+      <td>24500.00 RSD</td><td>24500.00 RSD</td>
+      <td>0.00 RSD</td></tr><tr><td>Svadba</td>
+      <td>27700.00 RSD</td><td>27700.00 RSD</td>
+      <td>0.00 RSD</td></tr></tbody></table>
     <table><thead><tr><th>From</th><th>To</th><th>Debited</th><th>Applied</th></tr></thead>
-    <tbody><tr><td>Plata</td><td>Tekuci</td>
-      <td>500.00 EUR</td>
-      <td>500.00 EUR</td></tr><tr><td>Tekuci</td><td>Kirija</td>
-      <td>500.00 EUR</td>
-      <td>500.00 EUR</td></tr><tr><td>Crni fond</td><td>Kirija</td>
-      <td>150.00 EUR</td>
-      <td>150.00 EUR</td></tr><tr><td>Crni fond</td><td>Rata</td>
-      <td>100.00 EUR</td>
-      <td>100.00 EUR</td></tr><tr><td>Crni fond</td><td>Popravka</td>
-      <td>100.00 EUR</td>
-      <td>100.00 EUR</td></tr></tbody></table>
+    <tbody><tr><td>Plata</td><td>Raiffeisen</td>
+      <td>160000.00 RSD</td>
+      <td>160000.00 RSD</td></tr><tr><td>Raiffeisen</td><td>Rent</td>
+      <td>25883.00 RSD</td>
+      <td>220.00 EUR</td></tr><tr><td>Raiffeisen</td><td>Food</td>
+      <td>12500.00 RSD</td>
+      <td>12500.00 RSD</td></tr><tr><td>Raiffeisen</td><td>Racuni</td>
+      <td>24500.00 RSD</td>
+      <td>24500.00 RSD</td></tr><tr><td>Raiffeisen</td><td>Svadba</td>
+      <td>27700.00 RSD</td>
+      <td>27700.00 RSD</td></tr><tr><td>Raiffeisen</td><td>Travel</td>
+      <td>46941.70 RSD</td>
+      <td>46941.70 RSD</td></tr><tr><td>Raiffeisen</td><td>Izmisaljeni dug</td>
+      <td>100.00 RSD</td>
+      <td>100.00 RSD</td></tr><tr><td>Raiffeisen</td><td>Vacation</td>
+      <td>58825.00 RSD</td>
+      <td>500.00 EUR</td></tr><tr><td>Raiffeisen</td><td>Car</td>
+      <td>109065.08 RSD</td>
+      <td>927.03 EUR</td></tr><tr><td>Raiffeisen</td><td>Car</td>
+      <td>152690.88 RSD</td>
+      <td>1297.84 EUR</td></tr></tbody></table>
     <table><thead><tr><th>Debt</th><th>Opening balance</th><th>Interest</th><th>Payment</th><th>Closing balance</th></tr></thead>
-    <tbody><tr><td>Rata</td><td>200.00 EUR</td><td>0.00 EUR</td><td>100.00 EUR</td><td>100.00 EUR</td></tr></tbody></table>
+    <tbody><tr><td>Izmisaljeni dug</td><td>10000.00 RSD</td><td>0.00 RSD</td><td>100.00 RSD</td><td>9900.00 RSD</td></tr></tbody></table>
   </details>
   
   <details class="panel" >
-    <summary>2026-10 - expenses and money movements</summary>
+    <summary>2026-02 - expenses and money movements</summary>
     <table><thead><tr><th>Expense</th><th>Planned</th><th>Paid</th><th>Shortfall</th></tr></thead>
-    <tbody><tr><td>Kirija</td>
-      <td>650.00 EUR</td><td>650.00 EUR</td>
-      <td>0.00 EUR</td></tr><tr><td>Izlazak</td>
-      <td>50.00 EUR</td><td>0.00 EUR</td>
-      <td>50.00 EUR</td></tr></tbody></table>
+    <tbody><tr><td>Rent</td>
+      <td>220.00 EUR</td><td>220.00 EUR</td>
+      <td>0.00 EUR</td></tr><tr><td>Food</td>
+      <td>10000.00 RSD</td><td>10000.00 RSD</td>
+      <td>0.00 RSD</td></tr><tr><td>Racuni</td>
+      <td>24500.00 RSD</td><td>24500.00 RSD</td>
+      <td>0.00 RSD</td></tr></tbody></table>
     <table><thead><tr><th>From</th><th>To</th><th>Debited</th><th>Applied</th></tr></thead>
-    <tbody><tr><td>Plata</td><td>Tekuci</td>
-      <td>500.00 EUR</td>
-      <td>500.00 EUR</td></tr><tr><td>Tekuci</td><td>Kirija</td>
-      <td>500.00 EUR</td>
-      <td>500.00 EUR</td></tr><tr><td>Crni fond</td><td>Kirija</td>
-      <td>150.00 EUR</td>
-      <td>150.00 EUR</td></tr><tr><td>Crni fond</td><td>Rata</td>
-      <td>100.00 EUR</td>
-      <td>100.00 EUR</td></tr><tr><td>Crni fond</td><td>Popravka</td>
-      <td>100.00 EUR</td>
-      <td>100.00 EUR</td></tr></tbody></table>
+    <tbody><tr><td>Plata</td><td>Raiffeisen</td>
+      <td>160000.00 RSD</td>
+      <td>160000.00 RSD</td></tr><tr><td>Raiffeisen</td><td>Rent</td>
+      <td>25883.00 RSD</td>
+      <td>220.00 EUR</td></tr><tr><td>Raiffeisen</td><td>Food</td>
+      <td>10000.00 RSD</td>
+      <td>10000.00 RSD</td></tr><tr><td>Raiffeisen</td><td>Racuni</td>
+      <td>24500.00 RSD</td>
+      <td>24500.00 RSD</td></tr><tr><td>Raiffeisen</td><td>Travel</td>
+      <td>3058.30 RSD</td>
+      <td>3058.30 RSD</td></tr><tr><td>Raiffeisen</td><td>Izmisaljeni dug</td>
+      <td>100.00 RSD</td>
+      <td>100.00 RSD</td></tr><tr><td>Raiffeisen</td><td>Car</td>
+      <td>59475.60 RSD</td>
+      <td>505.53 EUR</td></tr><tr><td>Raiffeisen</td><td>Car</td>
+      <td>83266.79 RSD</td>
+      <td>707.75 EUR</td></tr></tbody></table>
     <table><thead><tr><th>Debt</th><th>Opening balance</th><th>Interest</th><th>Payment</th><th>Closing balance</th></tr></thead>
-    <tbody><tr><td>Rata</td><td>100.00 EUR</td><td>0.00 EUR</td><td>100.00 EUR</td><td>0.00 EUR</td></tr></tbody></table>
+    <tbody><tr><td>Izmisaljeni dug</td><td>9900.00 RSD</td><td>0.00 RSD</td><td>100.00 RSD</td><td>9800.00 RSD</td></tr></tbody></table>
   </details>
   
   <details class="panel" >
-    <summary>2026-11 - expenses and money movements</summary>
+    <summary>2026-03 - expenses and money movements</summary>
     <table><thead><tr><th>Expense</th><th>Planned</th><th>Paid</th><th>Shortfall</th></tr></thead>
-    <tbody><tr><td>Kirija</td>
-      <td>650.00 EUR</td><td>650.00 EUR</td>
-      <td>0.00 EUR</td></tr><tr><td>Izlazak</td>
-      <td>50.00 EUR</td><td>0.00 EUR</td>
-      <td>50.00 EUR</td></tr></tbody></table>
+    <tbody><tr><td>Rent</td>
+      <td>220.00 EUR</td><td>220.00 EUR</td>
+      <td>0.00 EUR</td></tr><tr><td>Food</td>
+      <td>10000.00 RSD</td><td>10000.00 RSD</td>
+      <td>0.00 RSD</td></tr><tr><td>Racuni</td>
+      <td>24500.00 RSD</td><td>24500.00 RSD</td>
+      <td>0.00 RSD</td></tr></tbody></table>
     <table><thead><tr><th>From</th><th>To</th><th>Debited</th><th>Applied</th></tr></thead>
-    <tbody><tr><td>Plata</td><td>Tekuci</td>
-      <td>500.00 EUR</td>
-      <td>500.00 EUR</td></tr><tr><td>Tekuci</td><td>Kirija</td>
-      <td>500.00 EUR</td>
-      <td>500.00 EUR</td></tr><tr><td>Crni fond</td><td>Kirija</td>
-      <td>150.00 EUR</td>
-      <td>150.00 EUR</td></tr></tbody></table>
+    <tbody><tr><td>Plata</td><td>Raiffeisen</td>
+      <td>160000.00 RSD</td>
+      <td>160000.00 RSD</td></tr><tr><td>Raiffeisen</td><td>Rent</td>
+      <td>25883.00 RSD</td>
+      <td>220.00 EUR</td></tr><tr><td>Raiffeisen</td><td>Food</td>
+      <td>10000.00 RSD</td>
+      <td>10000.00 RSD</td></tr><tr><td>Raiffeisen</td><td>Racuni</td>
+      <td>24500.00 RSD</td>
+      <td>24500.00 RSD</td></tr><tr><td>Raiffeisen</td><td>Izmisaljeni dug</td>
+      <td>100.00 RSD</td>
+      <td>100.00 RSD</td></tr><tr><td>Raiffeisen</td><td>Car</td>
+      <td>46508.22 RSD</td>
+      <td>395.31 EUR</td></tr><tr><td>Raiffeisen</td><td>Car</td>
+      <td>65112.22 RSD</td>
+      <td>553.44 EUR</td></tr></tbody></table>
     <table><thead><tr><th>Debt</th><th>Opening balance</th><th>Interest</th><th>Payment</th><th>Closing balance</th></tr></thead>
-    <tbody><tr><td>Rata</td><td>0.00 EUR</td><td>0.00 EUR</td><td>0.00 EUR</td><td>0.00 EUR</td></tr></tbody></table>
+    <tbody><tr><td>Izmisaljeni dug</td><td>9800.00 RSD</td><td>0.00 RSD</td><td>100.00 RSD</td><td>9700.00 RSD</td></tr></tbody></table>
   </details>
   
 
@@ -241,9 +267,13 @@
     <thead><tr><th>Account</th><th>Opening balance</th><th>Closing balance</th></tr></thead>
     <tbody>
     
-      <tr><td>Tekuci</td><td>0.00 EUR<br></td><td>0.00 EUR<br></td></tr>
+      <tr><td>Raiffeisen</td><td>400000.00 RSD<br></td><td>43407.21 RSD<br></td></tr>
     
-      <tr><td>Crni fond</td><td>1000.00 EUR<br></td><td>150.00 EUR<br></td></tr>
+      <tr><td>UniCredit devizni</td><td>500.00 EUR<br></td><td>500.00 EUR<br></td></tr>
+    
+      <tr><td>cash</td><td>10000.00 RSD<br></td><td>10000.00 RSD<br></td></tr>
+    
+      <tr><td>Crni Fond</td><td>0.00 RSD<br></td><td>0.00 RSD<br></td></tr>
     
     </tbody>
   </table>
@@ -257,14 +287,46 @@
       
       
       <tr>
-        <td>Popravka</td>
+        <td>Vacation</td>
         <td><span class="bar">████████████████████</span> 100.0%</td>
-        <td>200.00 EUR</td>
-        <td>200.00 EUR</td>
+        <td>1000.00 EUR</td>
+        <td>1000.00 EUR</td>
         <td>
           
             
-              <span class="pill good">✓ month 2 (no deadline)</span>
+              <span class="pill good">✓ month 1/20</span>
+            
+          
+        </td>
+        <td>medium</td>
+      </tr>
+    
+      
+      
+      <tr>
+        <td>Car</td>
+        <td><span class="bar">█████████████████░░░</span> 87.7%</td>
+        <td>4386.90 EUR</td>
+        <td>5000.00 EUR</td>
+        <td>
+          
+            <span class="muted">—</span>
+          
+        </td>
+        <td>medium</td>
+      </tr>
+    
+      
+      
+      <tr>
+        <td>Travel</td>
+        <td><span class="bar">████████████████████</span> 100.0%</td>
+        <td>50000.00 RSD</td>
+        <td>50000.00 RSD</td>
+        <td>
+          
+            
+              <span class="pill good">✓ month 2/11</span>
             
           
         </td>
@@ -283,12 +345,12 @@
     
       
       <tr>
-        <td>Rata</td>
-        <td><span class="bar">████████████████████</span> 100.0%</td>
-        <td>0.00 EUR</td>
-        <td>200.00 EUR</td>
-        <td>0.00 EUR</td>
-        <td><span class="pill good">month 2</span></td>
+        <td>Izmisaljeni dug</td>
+        <td><span class="bar">░░░░░░░░░░░░░░░░░░░░</span> 3.0%</td>
+        <td>9700.00 RSD</td>
+        <td>10000.00 RSD</td>
+        <td>0.00 RSD</td>
+        <td><span class="pill warn">beyond horizon</span></td>
       </tr>
     
     </tbody>
@@ -300,7 +362,24 @@
     
     
     
-      <p class="muted">No rules declared.</p>
+      <ul>
+      
+        
+        
+        <li>
+          <strong>UnexpectedExpencesOverBudget</strong> —
+          <span class="rule-fired">messages in month(s): 1</span>
+          
+        </li>
+      
+        
+        
+        <li>
+          <strong>TravelRisk</strong> —
+          <span class="rule-quiet">no messages</span>
+        </li>
+      
+      </ul>
     
   </div>
 
@@ -315,9 +394,9 @@
     }
 
     const series = [
-      { key: 'Income', values: chartData.income || [], color: '#4f9dff' },
-      { key: 'Expenses', values: chartData.expenses || [], color: '#ff5d5d' },
-      { key: 'To goals/debts', values: chartData.contributions || [], color: '#35c46b' },
+      { key: 'Income', values: chartData.income || [], color: '#355a93' },
+      { key: 'Expenses', values: chartData.expenses || [], color: '#883552' },
+      { key: 'To goals/debts', values: chartData.contributions || [], color: '#246749' },
     ];
 
     const width = 860;
@@ -345,14 +424,14 @@
       line.setAttribute('x2', width - margin.right);
       line.setAttribute('y1', y);
       line.setAttribute('y2', y);
-      line.setAttribute('stroke', '#262b36');
+      line.setAttribute('stroke', '#d6d2df');
       line.setAttribute('stroke-width', '1');
       svg.appendChild(line);
 
       const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
       label.setAttribute('x', 8);
       label.setAttribute('y', y + 4);
-      label.setAttribute('fill', '#9aa3b2');
+      label.setAttribute('fill', '#59566a');
       label.setAttribute('font-size', '11');
       label.textContent = `${Math.round(value)}`;
       svg.appendChild(label);
@@ -364,7 +443,7 @@
       txt.setAttribute('x', x);
       txt.setAttribute('y', height - 12);
       txt.setAttribute('text-anchor', 'middle');
-      txt.setAttribute('fill', '#9aa3b2');
+      txt.setAttribute('fill', '#59566a');
       txt.setAttribute('font-size', '11');
       txt.textContent = `M${label}`;
       svg.appendChild(txt);
@@ -406,7 +485,7 @@
       const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
       label.setAttribute('x', width - 112);
       label.setAttribute('y', itemY + 4);
-      label.setAttribute('fill', '#e6e9ef');
+      label.setAttribute('fill', '#302d40');
       label.setAttribute('font-size', '12');
       label.textContent = dataset.key;
       legend.appendChild(label);
@@ -417,7 +496,7 @@
     container.appendChild(svg);
   }
 
-  const chartData = {"labels": [1, 2, 3], "income": [500.0, 500.0, 500.0], "expenses": [650.0, 650.0, 650.0], "contributions": [200.0, 200.0, 0.0]};
+  const chartData = {"labels": [1, 2, 3], "income": [160000.0, 160000.0, 160000.0], "expenses": [90583.0, 60383.0, 60383.0], "contributions": [367622.6555, 145900.692, 111720.4375]};
   const chartContainer = document.getElementById('overview-chart');
   drawBudgetChart(chartContainer, chartData);
 </script>

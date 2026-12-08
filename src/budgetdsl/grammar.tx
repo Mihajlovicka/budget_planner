@@ -1,5 +1,5 @@
 Model:
-    budgets+=Budget
+    budget=Budget
 ;
 
 Comment:

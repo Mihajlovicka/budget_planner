@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planirano i realizovano — {{ budget_name }}</title>
+  <style>
+    body { font: 16px/1.6 system-ui, sans-serif; color: #302d40; background: #eef2fa; background-image: linear-gradient(90deg, #edf2fa, #f3eff6 50%, #f8edf1); margin: 0; }
+    main { max-width: 1000px; margin: 40px auto; padding: 0 24px; }
+    section { background: #fffcfd; border: 1px solid #d6d2df; border-radius: 12px; padding: 24px; margin: 24px 0; overflow-x: auto; }
+    h1, h2 { line-height: 1.25; } h2 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px; border-bottom: 1px solid #dedbe4; text-align: right; white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; }
+    tfoot { font-weight: 700; } .over { color: #883552; } .under { color: #17613d; }
+    .note { color: #59566a; } .warning { background: #fff4d9; padding: 12px; border-radius: 6px; }
+  </style>
+</head>
+<body><main>
+  <h1>Planirano i realizovano</h1>
+  <p>{{ budget_name }} · Svi iznosi u {{ currency }}</p>
+  <p class="note">Kod troškova i ciljeva razlika = planirano − realizovano, a kod dugovanja razlika = realizovano − planirano. Kod troškova negativan iznos znači prekoračenje plana.
+    Planirani trošak je ceo predviđeni iznos, čak i kada u simulaciji nema dovoljno novca za plaćanje.</p>
+  {% for month in months %}
+  <section>
+    <h2>{{ month.month }}</h2>
+    <p class="note">Uvezeno stavki prihoda, troškova, ciljeva i dugova: {{ month.transactions }}.</p>
+    {% if not month.transactions %}<p class="warning">Nema evidentiranih transakcija za ovaj mesec. Prikazane nule ne potvrđuju da nije bilo potrošnje.</p>{% endif %}
+    <table>
+      <thead><tr><th>Stavka</th><th>Planirano</th><th>Realizovano</th><th>Razlika</th></tr></thead>
+      <tbody>
+        <tr><td>Ukupni prihodi</td><td>{{ '%.2f'|format(month.planned_income) }}</td><td>{{ '%.2f'|format(month.actual_income) }}</td><td>{{ '%+.2f'|format(month.income_difference) }}</td></tr>
+        {% for row in month.rows %}
+        <tr><td>{{ row.category }}{% if row.unplanned %} (van plana){% endif %}</td><td>{{ '%.2f'|format(row.planned) }}</td><td>{{ '%.2f'|format(row.actual) }}</td><td class="{{ 'over' if row.difference < 0 else 'under' }}">{{ '%+.2f'|format(row.difference) }}</td></tr>
+        {% endfor %}
+      </tbody>
+      <tfoot><tr><td>Ukupni troškovi</td><td>{{ '%.2f'|format(month.planned_expenses) }}</td><td>{{ '%.2f'|format(month.actual_expenses) }}</td><td>{{ '%+.2f'|format(month.expense_difference) }}</td></tr></tfoot>
+    </table>
+    {% for title, rows in [('Uplate za ciljeve', month.goals), ('Otplate dugova', month.debts)] %}
+    {% if rows %}
+    <h3>{{ title }}</h3>
+    <table>
+      <thead><tr><th>Naziv</th><th>Planirana uplata</th><th>Realizovana uplata</th><th>Razlika</th></tr></thead>
+      <tbody>{% for row in rows %}
+        <tr><td>{{ row.category }}{% if row.unplanned %} (van plana){% endif %}</td>
+          <td>{{ '%.2f'|format(row.planned) }}</td><td>{{ '%.2f'|format(row.actual) }}</td>
+          <td class="{{ 'over' if ((row.kind == 'debt' and row.difference > 0) or (row.kind != 'debt' and row.difference < 0)) else 'under' }}">{{ '%+.2f'|format(row.difference) }}</td></tr>
+      {% endfor %}</tbody>
+    </table>
+    {% endif %}
+    {% endfor %}
+    <p class="note">Kod ciljeva negativna razlika znači da je realizovano manje nego što je planirano, a kod dugovanja pozitivna razlika znači da je realizovano više od planirane uplate.
+      Planirane uplate su iznosi koje je simulator tražio, pre ograničavanja raspoloživim novcem,
+      uz ograničenje preostalim iznosom cilja ili duga. Ovo poređenje obuhvata uplate. Za utvrđivanje preostalog dugovanja i ukupne ušteđevine potrebna su i početna stanja.</p>
+    <p>Prihodi − troškovi: planirano <strong>{{ '%.2f'|format(month.planned_net) }}</strong>,
+      realizovano <strong>{{ '%.2f'|format(month.actual_net) }}</strong> {{ currency }}.
+      Ovo nije stanje računa: ne uključuje početno stanje, štednju i otplatu glavnice duga.</p>
+  </section>
+  {% endfor %}
+  {% if unmatched %}
+  <section>
+    <h2>Transakcije bez odgovarajuće kategorije, cilja ili duga</h2>
+    <p>Uključene su u odgovarajuću tabelu kao stavke van plana. Uskladi ime računa u Ledgeru sa kategorijom, ciljem ili dugom u planu.</p>
+    <table><thead><tr><th>Datum / opis</th><th>Vrsta / naziv</th><th>Iznos</th></tr></thead><tbody>
+    {% for item in unmatched %}<tr><td>{{ item.date }} · {{ item.description }}</td><td>{{ item.kind }} / {{ item.category or '(bez kategorije)' }}</td><td>{{ '%.2f'|format(item.amount) }} {{ item.currency }}</td></tr>{% endfor %}
+    </tbody></table>
+  </section>
+  {% endif %}
+  <p class="note">Izostavljene ostale knjižne stavke u izabranom periodu: {{ ignored_postings }}.
+    Knjižne stavke van izabranog perioda: {{ outside_period }}.
+    Konverzija koristi fiksne kurseve iz .budget plana.</p>
+</main></body></html>

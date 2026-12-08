@@ -1,0 +1,39 @@
+budget "01 - Osnovni mesecni budzet" {
+    baseCurrency EUR
+    account {
+        "Tekuci" 0 EUR
+        "Rezerva" 500 EUR savings
+    }
+    income "Plata" {
+        amount 2000 EUR
+        schedule { for 3 months }
+        pay to "Tekuci"
+    }
+    expense categories { stanovanje, hrana }
+    expense "Kirija" {
+        amount 700 EUR
+        priority must pay
+        category stanovanje
+        pay from "Tekuci"
+    }
+    expense "Hrana" {
+        amount 300 EUR
+        priority high
+        category hrana
+    }
+    goal "Putovanje" { amount 1500 EUR payment 300 EUR }
+    debt "Telefon" {
+        amount 600 EUR payment 200 EUR priority high
+    }
+    limit category hrana to 20% of income
+    rule "Limit hrane" {
+        when spent category(hrana) > limit category(hrana) {
+            notify "Prekoracen limit za hranu."
+        }
+    }
+    plan "Mesecni plan" {
+        when "Telefon" is complete {
+            allocate 50% of remaining to "Putovanje"
+        }
+    }
+}

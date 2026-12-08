@@ -1,0 +1,69 @@
+budget "Plan za putovanje" {
+    baseCurrency EUR
+    exchangeRate USD EUR 0.92
+
+    account {
+        "Tekuci" 100 EUR default
+        "Rezerva" 300 EUR savings
+    }
+
+    income "Plata" {
+        amount 2000 EUR
+        schedule { every month }
+        pay to "Tekuci"
+    }
+    income "Dodatni posao" {
+        amount 200 USD
+        schedule { from "2026-02-01" once }
+        pay to "Tekuci"
+    }
+
+    expense categories { hrana, stanovanje, slobodno }
+    expense "Kirija" {
+        amount 700 EUR
+        priority must pay
+        category stanovanje
+        pay from "Tekuci"
+    }
+    expense "Hrana" {
+        amount 350 EUR
+        priority high
+        category hrana
+    }
+    expense "Izlasci" {
+        amount 160 EUR
+        priority low
+        category slobodno
+    }
+
+    goal "Putovanje" {
+        amount 1200 EUR
+        current 100 EUR
+        priority medium
+        payment 200 EUR
+    }
+    debt "Telefon" {
+        amount 600 EUR
+        interestRate 12% annual
+        payment 250 EUR
+        priority high
+    }
+
+    limit category slobodno to 5% of income
+    rule "Troskovi slobodnog vremena" {
+        report every month
+        when spent category(slobodno) > limit category(slobodno) {
+            notify "Prekoracen je limit za slobodno vreme."
+            recommend "Razmotrite manje troskove izlazaka."
+        }
+    }
+
+    plan "Putovanje nakon otplate" {
+        savingsRate 10%
+        discretionaryLimit 10% of income
+        when "Telefon" is complete {
+            allocate 50% of remaining to "Putovanje"
+        }
+        coverShortfallsFrom "Rezerva" for priority must pay, high
+    }
+}

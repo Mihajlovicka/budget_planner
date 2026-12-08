@@ -1,0 +1,57 @@
+{
+  "name": "Budget DSL",
+  "scopeName": "source.budgetdsl",
+  "patterns": [
+    {
+      "name": "comment.line.double-slash.budgetdsl",
+      "match": "//.*$"
+    },
+    {
+      "name": "comment.block.budgetdsl",
+      "begin": "/\\*",
+      "end": "\\*/"
+    },
+    {
+      "name": "string.quoted.double.budgetdsl",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.budgetdsl",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.single.budgetdsl",
+      "begin": "'",
+      "end": "'",
+      "patterns": [
+        {
+          "name": "constant.character.escape.budgetdsl",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "constant.language.budgetdsl",
+      "match": "\\b(EUR|RSD|USD|GBP|CHF|default|savings|high|medium|low|must pay|annual|monthly)\\b"
+    },
+    {
+      "name": "keyword.control.budgetdsl",
+      "match": "\\b(budget|baseCurrency|exchangeRate|account|income|expense|categories|amount|schedule|priority|category|pay|from|to|limit|of|rule|report|once|every|month|when|spent|goal|progress|remaining|notify|recommend|debt|interestRate|payment|current|savingsRate|discretionaryLimit|allocate|is|complete|time|between|and|coverShortfallsFrom|for|until|months|years|year|weeks|week|plan)\\b"
+    },
+    {
+      "name": "constant.numeric.budgetdsl",
+      "match": "(?<![\\w.])-?\\b[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?\\b"
+    },
+    {
+      "name": "keyword.operator.budgetdsl",
+      "match": ">=|<=|==|>|<|%"
+    },
+    {
+      "name": "punctuation.section.budgetdsl",
+      "match": "[{}(),]"
+    }
+  ]
+}

@@ -124,6 +124,7 @@ class BudgetSimulator:
                 percent,
                 "allocated" if funded else "skipped",
                 f"{target.name}: {funded:.2f} {target.currency}",
+                requested=Money(requested, target.currency),
             )
         )
 

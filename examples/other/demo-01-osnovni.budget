@@ -5,16 +5,27 @@ budget "01 - Osnovni mesecni budzet" {
         "Rezerva" 500 EUR savings
     }
     income "Plata" { 
-        amount 2000 EUR 
+        amount 14000 EUR 
         schedule { 
             for 3 months 
         } 
     }
 
+
+
+
+    income "Dodatni prihod" { 
+        amount 200 EUR 
+        schedule { 
+            
+        } 
+    }
+    
+
     expense categories { stanovanje, hrana }
     expense "Kirija" { 
         amount 700 EUR 
-        priority must pay 
+        priority must pay
         category stanovanje
     }
     
@@ -24,8 +35,11 @@ budget "01 - Osnovni mesecni budzet" {
         category hrana
     }
     
+
+
     goal "Putovanje" { 
-        amount 900 EUR 
+        amount 900 EUR
+
         payment 300 EUR 
     }
     

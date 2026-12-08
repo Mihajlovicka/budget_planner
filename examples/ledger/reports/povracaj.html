@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planirano i realizovano — Planirano i realizovano - povracaji</title>
+  <style>
+    body { font: 16px/1.6 system-ui, sans-serif; color: #302d40; background: #eef2fa; background-image: linear-gradient(90deg, #edf2fa, #f3eff6 50%, #f8edf1); margin: 0; }
+    main { max-width: 1000px; margin: 40px auto; padding: 0 24px; }
+    section { background: #fffcfd; border: 1px solid #d6d2df; border-radius: 12px; padding: 24px; margin: 24px 0; overflow-x: auto; }
+    h1, h2 { line-height: 1.25; } h2 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px; border-bottom: 1px solid #dedbe4; text-align: right; white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; }
+    tfoot { font-weight: 700; } .over { color: #883552; } .under { color: #17613d; }
+    .note { color: #59566a; } .warning { background: #fff4d9; padding: 12px; border-radius: 6px; }
+  </style>
+</head>
+<body><main>
+  <h1>Planirano i realizovano</h1>
+  <p>Planirano i realizovano - povracaji · Svi iznosi u EUR</p>
+  <p class="note">Kod troškova i ciljeva razlika = planirano − realizovano, a kod dugovanja razlika = realizovano − planirano. Kod troškova negativan iznos znači prekoračenje plana.
+    Planirani trošak je ceo predviđeni iznos, čak i kada u simulaciji nema dovoljno novca za plaćanje.</p>
+  
+  <section>
+    <h2>2026-01</h2>
+    <p class="note">Uvezeno stavki prihoda, troškova, ciljeva i dugova: 6.</p>
+    
+    <table>
+      <thead><tr><th>Stavka</th><th>Planirano</th><th>Realizovano</th><th>Razlika</th></tr></thead>
+      <tbody>
+        <tr><td>Ukupni prihodi</td><td>1000.00</td><td>1000.00</td><td>+0.00</td></tr>
+        
+        <tr><td>hrana</td><td>200.00</td><td>130.00</td><td class="under">+70.00</td></tr>
+        
+        <tr><td>prevoz</td><td>50.00</td><td>40.00</td><td class="under">+10.00</td></tr>
+        
+      </tbody>
+      <tfoot><tr><td>Ukupni troškovi</td><td>250.00</td><td>170.00</td><td>+80.00</td></tr></tfoot>
+    </table>
+    
+    
+    <h3>Uplate za ciljeve</h3>
+    <table>
+      <thead><tr><th>Naziv</th><th>Planirana uplata</th><th>Realizovana uplata</th><th>Razlika</th></tr></thead>
+      <tbody>
+        <tr><td>Rezerva</td>
+          <td>100.00</td><td>70.00</td>
+          <td class="under">+30.00</td></tr>
+      </tbody>
+    </table>
+    
+    
+    
+    
+    <p class="note">Kod ciljeva negativna razlika znači da je realizovano manje nego što je planirano, a kod dugovanja pozitivna razlika znači da je realizovano više od planirane uplate.
+      Planirane uplate su iznosi koje je simulator tražio, pre ograničavanja raspoloživim novcem,
+      uz ograničenje preostalim iznosom cilja ili duga. Ovo poređenje obuhvata uplate. Za utvrđivanje preostalog dugovanja i ukupne ušteđevine potrebna su i početna stanja.</p>
+    <p>Prihodi − troškovi: planirano <strong>750.00</strong>,
+      realizovano <strong>830.00</strong> EUR.
+      Ovo nije stanje računa: ne uključuje početno stanje, štednju i otplatu glavnice duga.</p>
+  </section>
+  
+  <section>
+    <h2>2026-02</h2>
+    <p class="note">Uvezeno stavki prihoda, troškova, ciljeva i dugova: 0.</p>
+    <p class="warning">Nema evidentiranih transakcija za ovaj mesec. Prikazane nule ne potvrđuju da nije bilo potrošnje.</p>
+    <table>
+      <thead><tr><th>Stavka</th><th>Planirano</th><th>Realizovano</th><th>Razlika</th></tr></thead>
+      <tbody>
+        <tr><td>Ukupni prihodi</td><td>1000.00</td><td>0.00</td><td>+1000.00</td></tr>
+        
+        <tr><td>hrana</td><td>200.00</td><td>0.00</td><td class="under">+200.00</td></tr>
+        
+        <tr><td>prevoz</td><td>50.00</td><td>0.00</td><td class="under">+50.00</td></tr>
+        
+      </tbody>
+      <tfoot><tr><td>Ukupni troškovi</td><td>250.00</td><td>0.00</td><td>+250.00</td></tr></tfoot>
+    </table>
+    
+    
+    <h3>Uplate za ciljeve</h3>
+    <table>
+      <thead><tr><th>Naziv</th><th>Planirana uplata</th><th>Realizovana uplata</th><th>Razlika</th></tr></thead>
+      <tbody>
+        <tr><td>Rezerva</td>
+          <td>100.00</td><td>0.00</td>
+          <td class="under">+100.00</td></tr>
+      </tbody>
+    </table>
+    
+    
+    
+    
+    <p class="note">Kod ciljeva negativna razlika znači da je realizovano manje nego što je planirano, a kod dugovanja pozitivna razlika znači da je realizovano više od planirane uplate.
+      Planirane uplate su iznosi koje je simulator tražio, pre ograničavanja raspoloživim novcem,
+      uz ograničenje preostalim iznosom cilja ili duga. Ovo poređenje obuhvata uplate. Za utvrđivanje preostalog dugovanja i ukupne ušteđevine potrebna su i početna stanja.</p>
+    <p>Prihodi − troškovi: planirano <strong>750.00</strong>,
+      realizovano <strong>0.00</strong> EUR.
+      Ovo nije stanje računa: ne uključuje početno stanje, štednju i otplatu glavnice duga.</p>
+  </section>
+  
+  
+  <p class="note">Izostavljene ostale knjižne stavke u izabranom periodu: 5.
+    Knjižne stavke van izabranog perioda: 0.
+    Konverzija koristi fiksne kurseve iz .budget plana.</p>
+</main></body></html>

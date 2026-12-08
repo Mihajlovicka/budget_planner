@@ -1,0 +1,9 @@
+budget "Planirano i realizovano - povracaji" {
+    baseCurrency EUR
+    account { "Tekuci" 0 EUR default }
+    income "Plata" { amount 1000 EUR }
+    expense categories { hrana, prevoz }
+    expense "Hrana" { amount 200 EUR category hrana }
+    expense "Prevoz" { amount 50 EUR category prevoz }
+    goal "Rezerva" { amount 500 EUR payment 100 EUR }
+}

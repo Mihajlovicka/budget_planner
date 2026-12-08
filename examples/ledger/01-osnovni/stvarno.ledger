@@ -1,0 +1,56 @@
+; Stvarni promet za januar i februar. Dva razmaka odvajaju račun od iznosa.
+2025/12/31 Pocetni dug
+    debt:Telefon             -600 EUR
+    Equity:Opening
+
+2026/01/05 Plata
+    account:Tekuci                   2000 EUR
+    income:Plata
+
+2026/01/06 Kirija
+    expense:stanovanje              700 EUR
+    account:Tekuci
+
+2026/01/08 Nabavka
+    expense:hrana                   120 EUR
+    account:Tekuci
+
+2026/01/18 Restorani i prodavnica
+    expense:hrana                   260 EUR
+    account:Tekuci
+
+2026/01/20 Prenos na drugi sopstveni racun
+    account:Rezerva                   100 EUR
+    account:Tekuci
+
+2026/01/25 Autobus - trosak van plana
+    expense:prevoz                   35 EUR
+    account:Tekuci
+
+2026/01/26 Stednja za putovanje
+    goal:Putovanje            200 EUR
+    account:Tekuci
+
+2026/01/27 Rata telefona
+    debt:Telefon              150 EUR
+    account:Tekuci
+
+2026/02/05 Plata
+    account:Tekuci                   2050 EUR
+    income:Plata
+
+2026/02/06 Kirija
+    expense:stanovanje              700 EUR
+    account:Tekuci
+
+2026/02/15 Nabavka
+    expense:hrana                   280 EUR
+    account:Tekuci
+
+2026/02/26 Stednja za putovanje
+    goal:Putovanje            300 EUR
+    account:Tekuci
+
+2026/02/27 Rata telefona
+    debt:Telefon              200 EUR
+    account:Tekuci

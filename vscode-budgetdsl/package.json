@@ -1,0 +1,61 @@
+{
+  "name": "budget-dsl",
+  "displayName": "Budget DSL",
+  "description": "Budget DSL LSP klijent: predlozi, validacija, bojenje i živi pregled.",
+  "version": "0.3.1",
+  "publisher": "budgetdsl",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Programming Languages"],
+  "main": "./extension.js",
+  "capabilities": { "untrustedWorkspaces": { "supported": false } },
+  "contributes": {
+    "languages": [{
+      "id": "budgetdsl",
+      "aliases": ["Budget DSL"],
+      "extensions": [".budget"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "budgetdsl",
+      "scopeName": "source.budgetdsl",
+      "path": "./syntaxes/budgetdsl.tmLanguage.json"
+    }],
+    "configurationDefaults": {
+      "[budgetdsl]": {
+        "editor.wordBasedSuggestions": "off",
+        "editor.inlineSuggest.enabled": false
+      }
+    },
+    "commands": [{ "command": "budgetdsl.preview", "title": "Budget DSL: Open Preview" }],
+    "menus": {
+      "editor/title": [{ "command": "budgetdsl.preview", "when": "resourceLangId == budgetdsl", "group": "navigation" }]
+    },
+    "configuration": {
+      "title": "Budget DSL",
+      "properties": {
+        "budgetdsl.trace.server": {
+          "type": "string", "enum": ["off", "messages", "verbose"], "default": "off",
+          "description": "Nivo LSP traga u Output kanalu Budget DSL LSP."
+        },
+        "budgetdsl.pythonPath": {
+          "type": "string", "default": "",
+          "description": "Python interpreter sa budgetdsl[lsp] paketom. Prazno koristi .venv prvog radnog foldera, zatim python sa PATH-a. Posle promene ponovo učitaj VS Code prozor."
+        },
+        "budgetdsl.months": {
+          "type": "integer", "default": 12, "minimum": 1, "maximum": 1200,
+          "description": "Broj meseci u pregledu simulacije."
+        },
+        "budgetdsl.startDate": {
+          "type": "string", "default": "", "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Početak simulacije (YYYY-MM-DD). Prazno koristi današnji datum."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "check": "node --check extension.js"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  }
+}

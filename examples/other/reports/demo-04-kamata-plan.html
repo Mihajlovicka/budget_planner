@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Budget simulation — 04 - Kamata, plan i pravila</title>
+<style>
+  :root {
+    --bg: #eef2fa; --panel: #fffcfd; --text: #302d40; --muted: #59566a;
+    --accent: #355a93; --good: #246749; --warn: #88540e; --bad: #883552;
+    --border: #d6d2df;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); background-image: linear-gradient(90deg, #edf2fa, #f3eff6 50%, #f8edf1); color: var(--text);
+    font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    margin: 0; padding: 2rem; line-height: 1.5;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
+  h2 { font-size: 1.2rem; margin-top: 2.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+  .subtitle { color: var(--muted); margin-bottom: 1rem; }
+  table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+  th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+  th { color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.03em; }
+  tr:hover td { background: #f2eaf1; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.3rem; margin-top: 0.75rem; }
+  .bar { font-family: monospace; letter-spacing: -1px; color: var(--accent); }
+  .pill { display: inline-block; padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+  .pill.good { background: rgba(53,196,107,0.15); color: var(--good); }
+  .pill.warn { background: rgba(255,182,72,0.15); color: var(--warn); }
+  .pill.bad  { background: rgba(255,93,93,0.15); color: var(--bad); }
+  ul.recs li { margin-bottom: 0.4rem; }
+  .muted { color: var(--muted); }
+  .rule-fired { color: var(--warn); }
+  .rule-quiet { color: var(--good); }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.85rem; margin-top: 1rem; }
+  .tile { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.1rem; }
+  .tile .label { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; }
+  .tile .value { font-size: 1.4rem; font-weight: 700; margin-top: 0.3rem; }
+  .tile.status-good { border-color: rgba(53,196,107,0.4); }
+  .tile.status-good .value { color: var(--good); }
+  .tile.status-bad { border-color: rgba(255,93,93,0.4); }
+  .tile.status-bad .value { color: var(--bad); }
+  @media (max-width: 720px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+  #chart-wrap { position: relative; height: 320px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Budget simulation — 04 - Kamata, plan i pravila</h1>
+  <div class="subtitle">
+    Simulated horizon: 3 month(s)
+     • Base currency: EUR
+  </div>
+
+  <div class="tiles">
+    <div class="tile">
+      <div class="label">Avg. monthly income</div>
+      <div class="value">2000.00 EUR</div>
+    </div>
+    <div class="tile">
+      <div class="label">Avg. monthly expenses</div>
+      <div class="value">500.00 EUR</div>
+    </div>
+    <div class="tile">
+      <div class="label">Avg. to goals/debts</div>
+      <div class="value">671.75 EUR</div>
+    </div>
+    <div class="tile status-bad">
+      <div class="label">Status</div>
+      <div class="value">🔴 Needs attention</div>
+    </div>
+  </div>
+
+  <h2>Income / expenses / goals &amp; debts over time</h2>
+  <div class="panel">
+    <div id="chart-wrap"><div id="overview-chart"></div></div>
+  </div>
+
+  <h2>Month-by-month overview</h2>
+  <table>
+    <thead><tr><th>Month</th><th>Month</th><th>Income</th><th>Expenses</th><th>Remaining</th><th>Notes</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td>1</td>
+        <td>01.01.2026.</td>
+        <td>2000.00 EUR<br></td>
+        <td>500.00 EUR<br></td>
+        <td>900.00 EUR<br></td>
+        <td class="muted">
+          
+            
+              ⚠ WARNING: category stanovanje exceeds its limit by 100.00 EUR.<br>
+            
+              Limit: Kirija prelazi planirani limit.<br>
+            
+          
+        </td>
+      </tr>
+    
+      <tr>
+        <td>2</td>
+        <td>01.02.2026.</td>
+        <td>2000.00 EUR<br></td>
+        <td>500.00 EUR<br></td>
+        <td>1800.00 EUR<br></td>
+        <td class="muted">
+          
+            
+              ⚠ WARNING: category stanovanje exceeds its limit by 100.00 EUR.<br>
+            
+              Limit: Kirija prelazi planirani limit.<br>
+            
+          
+        </td>
+      </tr>
+    
+      <tr>
+        <td>3</td>
+        <td>01.03.2026.</td>
+        <td>2000.00 EUR<br></td>
+        <td>500.00 EUR<br></td>
+        <td>2484.75 EUR<br></td>
+        <td class="muted">
+          
+            
+              ⚠ WARNING: category stanovanje exceeds its limit by 100.00 EUR.<br>
+            
+              🎉 Kredit paid off<br>
+            
+              ✅ Odmor reached<br>
+            
+              Limit: Kirija prelazi planirani limit.<br>
+            
+              Odmor spreman: Novac za odmor je spreman.<br>
+            
+          
+        </td>
+      </tr>
+    
+    </tbody>
+  </table>
+
+  <h2>Expenses</h2>
+  <table>
+    <thead><tr><th>Expense</th><th>Category</th><th>Planned</th><th>Paid</th><th>Shortfall</th></tr></thead>
+    <tbody><tr>
+      <td>Kirija</td><td>stanovanje</td>
+      <td>1500.00 EUR</td>
+      <td>1500.00 EUR</td>
+      <td>0.00 EUR</td>
+    </tr></tbody>
+  </table>
+
+  <h2>Monthly details</h2>
+  
+  <details class="panel" >
+    <summary>2026-01 - expenses and money movements</summary>
+    <table><thead><tr><th>Expense</th><th>Planned</th><th>Paid</th><th>Shortfall</th></tr></thead>
+    <tbody><tr><td>Kirija</td>
+      <td>500.00 EUR</td><td>500.00 EUR</td>
+      <td>0.00 EUR</td></tr></tbody></table>
+    <table><thead><tr><th>From</th><th>To</th><th>Debited</th><th>Applied</th></tr></thead>
+    <tbody><tr><td>Plata</td><td>Tekuci</td>
+      <td>2000.00 EUR</td>
+      <td>2000.00 EUR</td></tr><tr><td>Tekuci</td><td>Kirija</td>
+      <td>500.00 EUR</td>
+      <td>500.00 EUR</td></tr><tr><td>Tekuci</td><td>Kredit</td>
+      <td>500.00 EUR</td>
+      <td>500.00 EUR</td></tr><tr><td>Tekuci</td><td>Odmor</td>
+      <td>100.00 EUR</td>
+      <td>100.00 EUR</td></tr></tbody></table>
+    <table><thead><tr><th>Debt</th><th>Opening balance</th><th>Interest</th><th>Payment</th><th>Closing balance</th></tr></thead>
+    <tbody><tr><td>Kredit</td><td>1000.00 EUR</td><td>10.00 EUR</td><td>500.00 EUR</td><td>510.00 EUR</td></tr></tbody></table>
+  </details>
+  
+  <details class="panel" >
+    <summary>2026-02 - expenses and money movements</summary>
+    <table><thead><tr><th>Expense</th><th>Planned</th><th>Paid</th><th>Shortfall</th></tr></thead>
+    <tbody><tr><td>Kirija</td>
+      <td>500.00 EUR</td><td>500.00 EUR</td>
+      <td>0.00 EUR</td></tr></tbody></table>
+    <table><thead><tr><th>From</th><th>To</th><th>Debited</th><th>Applied</th></tr></thead>
+    <tbody><tr><td>Plata</td><td>Tekuci</td>
+      <td>2000.00 EUR</td>
+      <td>2000.00 EUR</td></tr><tr><td>Tekuci</td><td>Kirija</td>
+      <td>500.00 EUR</td>
+      <td>500.00 EUR</td></tr><tr><td>Tekuci</td><td>Kredit</td>
+      <td>500.00 EUR</td>
+      <td>500.00 EUR</td></tr><tr><td>Tekuci</td><td>Odmor</td>
+      <td>100.00 EUR</td>
+      <td>100.00 EUR</td></tr></tbody></table>
+    <table><thead><tr><th>Debt</th><th>Opening balance</th><th>Interest</th><th>Payment</th><th>Closing balance</th></tr></thead>
+    <tbody><tr><td>Kredit</td><td>510.00 EUR</td><td>5.10 EUR</td><td>500.00 EUR</td><td>15.10 EUR</td></tr></tbody></table>
+  </details>
+  
+  <details class="panel" >
+    <summary>2026-03 - expenses and money movements</summary>
+    <table><thead><tr><th>Expense</th><th>Planned</th><th>Paid</th><th>Shortfall</th></tr></thead>
+    <tbody><tr><td>Kirija</td>
+      <td>500.00 EUR</td><td>500.00 EUR</td>
+      <td>0.00 EUR</td></tr></tbody></table>
+    <table><thead><tr><th>From</th><th>To</th><th>Debited</th><th>Applied</th></tr></thead>
+    <tbody><tr><td>Plata</td><td>Tekuci</td>
+      <td>2000.00 EUR</td>
+      <td>2000.00 EUR</td></tr><tr><td>Tekuci</td><td>Kirija</td>
+      <td>500.00 EUR</td>
+      <td>500.00 EUR</td></tr><tr><td>Tekuci</td><td>Kredit</td>
+      <td>15.25 EUR</td>
+      <td>15.25 EUR</td></tr><tr><td>Tekuci</td><td>Odmor</td>
+      <td>800.00 EUR</td>
+      <td>800.00 EUR</td></tr></tbody></table>
+    <table><thead><tr><th>Debt</th><th>Opening balance</th><th>Interest</th><th>Payment</th><th>Closing balance</th></tr></thead>
+    <tbody><tr><td>Kredit</td><td>15.10 EUR</td><td>0.15 EUR</td><td>15.25 EUR</td><td>0.00 EUR</td></tr></tbody></table>
+  </details>
+  
+
+  <h2>Accounts</h2>
+  <table>
+    <thead><tr><th>Account</th><th>Opening balance</th><th>Closing balance</th></tr></thead>
+    <tbody>
+    
+      <tr><td>Tekuci</td><td>0.00 EUR<br></td><td>2484.75 EUR<br></td></tr>
+    
+    </tbody>
+  </table>
+
+  <h2>Goals</h2>
+  
+  <table>
+    <thead><tr><th>Goal</th><th>Progress</th><th>Saved</th><th>Target</th><th>Completed/Planned</th><th>Priority</th></tr></thead>
+    <tbody>
+    
+      
+      
+      <tr>
+        <td>Odmor</td>
+        <td><span class="bar">████████████████████</span> 100.0%</td>
+        <td>1000.00 EUR</td>
+        <td>1000.00 EUR</td>
+        <td>
+          
+            
+              <span class="pill good">✓ month 3 (no deadline)</span>
+            
+          
+        </td>
+        <td>low</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+
+  <h2>Debts</h2>
+  
+  <table>
+    <thead><tr><th>Debt</th><th>Progress</th><th>Balance now</th><th>Original</th><th>Interest accrued</th><th>Payoff</th></tr></thead>
+    <tbody>
+    
+      
+      <tr>
+        <td>Kredit</td>
+        <td><span class="bar">████████████████████</span> 100.0%</td>
+        <td>0.00 EUR</td>
+        <td>1000.00 EUR</td>
+        <td>15.25 EUR</td>
+        <td><span class="pill good">month 3</span></td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+
+  <h2>Rule notifications</h2>
+  <div class="panel">
+    
+    
+    
+      <ul>
+      
+        
+        
+        <li>
+          <strong>Limit</strong> —
+          <span class="rule-fired">messages in month(s): 1, 2, 3</span>
+          
+        </li>
+      
+        
+        
+        <li>
+          <strong>Odmor spreman</strong> —
+          <span class="rule-fired">messages in month(s): 3</span>
+          
+        </li>
+      
+      </ul>
+    
+  </div>
+
+  <p class="muted" style="margin-top:3rem;font-size:0.8rem;">Generated by the Budget DSL interpreter.</p>
+</div>
+
+<script>
+  function drawBudgetChart(container, chartData) {
+    if (!container || !chartData || !chartData.labels || !chartData.labels.length) {
+      container.innerHTML = '<div class="muted" style="padding: 1rem;">No chart data available.</div>';
+      return;
+    }
+
+    const series = [
+      { key: 'Income', values: chartData.income || [], color: '#355a93' },
+      { key: 'Expenses', values: chartData.expenses || [], color: '#883552' },
+      { key: 'To goals/debts', values: chartData.contributions || [], color: '#246749' },
+    ];
+
+    const width = 860;
+    const height = 320;
+    const margin = { top: 16, right: 18, bottom: 36, left: 54 };
+    const maxValue = Math.max(1, ...series.flatMap(s => s.values));
+    const innerWidth = width - margin.left - margin.right;
+    const innerHeight = height - margin.top - margin.bottom;
+
+    const xForIndex = (index) => margin.left + (innerWidth / Math.max(chartData.labels.length - 1, 1)) * index;
+    const yForValue = (value) => margin.top + innerHeight - (value / maxValue) * innerHeight;
+
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    svg.setAttribute('width', '100%');
+    svg.setAttribute('height', '100%');
+    svg.setAttribute('aria-label', 'Budget overview chart');
+    svg.style.display = 'block';
+
+    for (let i = 0; i <= 4; i++) {
+      const value = (maxValue / 4) * i;
+      const y = yForValue(value);
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', margin.left);
+      line.setAttribute('x2', width - margin.right);
+      line.setAttribute('y1', y);
+      line.setAttribute('y2', y);
+      line.setAttribute('stroke', '#d6d2df');
+      line.setAttribute('stroke-width', '1');
+      svg.appendChild(line);
+
+      const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      label.setAttribute('x', 8);
+      label.setAttribute('y', y + 4);
+      label.setAttribute('fill', '#59566a');
+      label.setAttribute('font-size', '11');
+      label.textContent = `${Math.round(value)}`;
+      svg.appendChild(label);
+    }
+
+    chartData.labels.forEach((label, index) => {
+      const x = xForIndex(index);
+      const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      txt.setAttribute('x', x);
+      txt.setAttribute('y', height - 12);
+      txt.setAttribute('text-anchor', 'middle');
+      txt.setAttribute('fill', '#59566a');
+      txt.setAttribute('font-size', '11');
+      txt.textContent = `M${label}`;
+      svg.appendChild(txt);
+    });
+
+    series.forEach((dataset) => {
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      const points = dataset.values.map((value, index) => `${index === 0 ? 'M' : 'L'} ${xForIndex(index)} ${yForValue(value)}`).join(' ');
+      path.setAttribute('d', points);
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', dataset.color);
+      path.setAttribute('stroke-width', '2.5');
+      path.setAttribute('stroke-linejoin', 'round');
+      path.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(path);
+
+      const lastX = xForIndex(Math.max(dataset.values.length - 1, 0));
+      const lastY = yForValue(dataset.values[dataset.values.length - 1] || 0);
+      const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      dot.setAttribute('cx', lastX);
+      dot.setAttribute('cy', lastY);
+      dot.setAttribute('r', '3');
+      dot.setAttribute('fill', dataset.color);
+      svg.appendChild(dot);
+    });
+
+    const legend = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    series.forEach((dataset, index) => {
+      const itemY = 16 + index * 18;
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', width - 150);
+      line.setAttribute('x2', width - 122);
+      line.setAttribute('y1', itemY);
+      line.setAttribute('y2', itemY);
+      line.setAttribute('stroke', dataset.color);
+      line.setAttribute('stroke-width', '2.5');
+      legend.appendChild(line);
+
+      const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      label.setAttribute('x', width - 112);
+      label.setAttribute('y', itemY + 4);
+      label.setAttribute('fill', '#302d40');
+      label.setAttribute('font-size', '12');
+      label.textContent = dataset.key;
+      legend.appendChild(label);
+    });
+    svg.appendChild(legend);
+
+    container.innerHTML = '';
+    container.appendChild(svg);
+  }
+
+  const chartData = {"labels": [1, 2, 3], "income": [2000.0, 2000.0, 2000.0], "expenses": [500.0, 500.0, 500.0], "contributions": [600.0, 600.0, 815.25]};
+  const chartContainer = document.getElementById('overview-chart');
+  drawBudgetChart(chartContainer, chartData);
+</script>
+</body>
+</html>

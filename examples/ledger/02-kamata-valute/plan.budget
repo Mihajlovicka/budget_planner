@@ -1,0 +1,14 @@
+budget "Planirano i realizovano - kamata i valute" {
+    baseCurrency EUR
+    exchangeRate USD EUR 0.9
+    account { "Tekuci" 0 EUR default }
+    income "Plata" { amount 2000 EUR }
+    expense categories { hrana }
+    expense "Hrana" { amount 300 EUR category hrana }
+    goal "Laptop" { amount 1000 EUR payment 100 EUR }
+    debt "Kredit" {
+        amount 1000 EUR
+        interestRate 12 % annual
+        payment 200 EUR
+    }
+}

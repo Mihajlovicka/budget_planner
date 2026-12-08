@@ -1,0 +1,21 @@
+2026/01/05 Plata
+    account:Tekuci                    1000 EUR
+    income:Plata
+
+; Jedna kupovina rasporedjena na dve kategorije.
+2026/01/10 Kupovina
+    expense:hrana                    150 EUR
+    expense:prevoz                    40 EUR
+    account:Tekuci                    -190 EUR
+
+2026/01/12 Povracaj za hranu
+    account:Tekuci                      20 EUR
+    expense:hrana                    -20 EUR
+
+2026/01/15 Uplata za rezervu
+    goal:Rezerva              100 EUR
+    account:Tekuci
+
+2026/01/25 Povlacenje dela stednje
+    account:Tekuci                      30 EUR
+    goal:Rezerva              -30 EUR

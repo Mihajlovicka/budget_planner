@@ -9,7 +9,7 @@ DEFAULT_GRAMMAR = Path(__file__).with_name("grammar.tx")
 
 
 def load_metamodel():
-    return metamodel_from_file(str(DEFAULT_GRAMMAR), ws=" \t\n\r\ufeff")
+    return metamodel_from_file(str(DEFAULT_GRAMMAR))
 
 
 def parse_file(dsl_path):
@@ -21,9 +21,7 @@ def parse_file(dsl_path):
 
 def load_budget(dsl_path):
     model = parse_file(dsl_path)
-    if len(model.budgets) != 1:
-        raise ParseError("Define exactly one budget per file.")
-    return model.budgets[0]
+    return model.budget
 
 
 @language("budgetdsl", "*.budget")

@@ -1,0 +1,4 @@
+# Razvojna podešavanja nisu potrebna u VSIX-u.
+.vscode/**
+# Već napravljen paket ne treba ponovo spakovati unutar novog paketa.
+**/*.vsix

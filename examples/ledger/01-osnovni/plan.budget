@@ -1,0 +1,10 @@
+budget "Planirano i realizovano - osnovni" {
+    baseCurrency EUR
+    account { "Tekuci" 0 EUR default }
+    income "Plata" { amount 2000 EUR }
+    expense categories { hrana, stanovanje }
+    expense "Hrana" { amount 300 EUR category hrana }
+    expense "Kirija" { amount 700 EUR category stanovanje }
+    goal "Putovanje" { amount 900 EUR payment 300 EUR }
+    debt "Telefon" { amount 600 EUR payment 200 EUR }
+}

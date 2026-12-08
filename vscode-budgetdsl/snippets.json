@@ -1,0 +1,42 @@
+{
+  "Budget": {
+    "prefix": "budget",
+    "body": ["budget \"${1:Moj budzet}\" {", "\tbaseCurrency ${2:EUR}", "\taccount {", "\t\t\"${3:Tekuci}\" 0 $2 default", "\t}", "\texpense categories { ${4:hrana} }", "\t$0", "}"],
+    "description": "Početni budžet sa računom i kategorijom"
+  },
+  "Income": {
+    "prefix": "income",
+    "body": ["income \"${1:Plata}\" {", "\tamount ${2:2000} ${3:EUR}", "\t$0", "}"],
+    "description": "Mesečni prihod"
+  },
+  "Expense": {
+    "prefix": "expense",
+    "body": ["expense \"${1:Hrana}\" {", "\tamount ${2:300} ${3:EUR}", "\tpriority ${4:high}", "\tcategory ${5:hrana}", "\t$0", "}"],
+    "description": "Trošak sa kategorijom"
+  },
+  "Goal": {
+    "prefix": "goal",
+    "body": ["goal \"${1:Putovanje}\" {", "\tamount ${2:900} ${3:EUR}", "\tpayment ${4:100} $3", "\t$0", "}"],
+    "description": "Cilj štednje"
+  },
+  "Debt": {
+    "prefix": "debt",
+    "body": ["debt \"${1:Kredit}\" {", "\tamount ${2:1000} ${3:EUR}", "\tinterestRate ${4:5} % annual", "\tpayment ${5:100} $3", "\t$0", "}"],
+    "description": "Dug sa kamatom i ratom"
+  },
+  "Schedule": {
+    "prefix": "schedule",
+    "body": ["schedule {", "\tfrom \"${1:2026-01-01}\"", "\tevery ${2:1} month", "\tfor ${3:12} months", "}"],
+    "description": "Raspored ponavljanja"
+  },
+  "Rule": {
+    "prefix": "rule",
+    "body": ["rule \"${1:Nizak ostatak}\" {", "\twhen remaining ${2:EUR} < ${3:100} $2 {", "\t\tnotify \"${4:Proveri troskove}\"", "\t}", "}"],
+    "description": "Pravilo sa obaveštenjem"
+  },
+  "Plan": {
+    "prefix": "plan",
+    "body": ["plan \"${1:Mesecni plan}\" {", "\tallocate ${2:20} % of remaining to \"${3:Putovanje}\"", "\t$0", "}"],
+    "description": "Plan raspodele preostalog novca"
+  }
+}

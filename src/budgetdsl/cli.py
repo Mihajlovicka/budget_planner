@@ -9,13 +9,16 @@ from pathlib import Path
 import click
 
 from .exceptions import BudgetDSLError
+from .ledger.cli import compare_cmd
 from .parser import load_budget
-from .reports import render_html, render_jsonable, render_markdown
+from .reports import render_html, render_jsonable
 from .semantic import validate
 from .simulator import BudgetSimulator
 
 
-@click.group(help="Budget DSL — a textX-based language for simulating a household budget.")
+@click.group(
+    help="Budget DSL — a textX-based language for simulating a household budget."
+)
 @click.version_option(package_name="budgetdsl")
 def main():
     for stream in (sys.stdout, sys.stderr):
@@ -64,8 +67,8 @@ def validate_cmd(dsl_file):
 @click.option(
     "--format",
     "fmt",
-    type=click.Choice(["md", "html", "json"]),
-    default="md",
+    type=click.Choice(["html", "json"]),
+    default="html",
     help="Output format.",
 )
 @click.option(
@@ -78,7 +81,7 @@ def validate_cmd(dsl_file):
 @click.option(
     "--full-log",
     is_flag=True,
-    help="Include a detailed section for every simulated month (md/html only).",
+    help="Include a detailed section for every simulated month (HTML only).",
 )
 def run(dsl_file, months, start_date, fmt, output, full_log):
     try:
@@ -90,9 +93,7 @@ def run(dsl_file, months, start_date, fmt, output, full_log):
     except BudgetDSLError as e:
         raise click.ClickException(str(e))
 
-    if fmt == "md":
-        content = render_markdown(result, full_log=full_log)
-    elif fmt == "html":
+    if fmt == "html":
         content = render_html(result, full_log=full_log)
     else:
         content = render_jsonable(result)
@@ -105,6 +106,9 @@ def run(dsl_file, months, start_date, fmt, output, full_log):
         click.secho(f"✓ Report written to {output}", fg="green")
     else:
         click.echo(content)
+
+
+main.add_command(compare_cmd)  # Ledger komanda je implementirana u posebnom paketu.
 
 
 if __name__ == "__main__":

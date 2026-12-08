@@ -21,16 +21,17 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["build>=1", "ruff>=0.9"]
+lsp = ["pygls>=2.1,<3"]
 
 [project.scripts]
 budgetdsl = "budgetdsl.cli:main"
+budgetdsl-lsp = "budgetdsl.lsp.server:main"
 
 [project.entry-points."textx_languages"]
 budgetdsl = "budgetdsl.parser:budgetdsl_language"
 
 [project.entry-points."textx_generators"]
 budgetdsl_html = "budgetdsl.generators:html_generator"
-budgetdsl_md = "budgetdsl.generators:md_generator"
 budgetdsl_json = "budgetdsl.generators:json_generator"
 
 [tool.setuptools.packages.find]
